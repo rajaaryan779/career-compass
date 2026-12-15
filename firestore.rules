@@ -32,6 +32,26 @@ service cloud.firestore {
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
+    // Student profile: one document per user, only that user, with field types and ranges checked.
+    function pct(d, k) { return !(k in d) || ((d[k] is int || d[k] is float) && d[k] >= 0 && d[k] <= 100); }
+    function optStr(d, k, max) { return !(k in d) || str(d[k], max); }
+    function optBool(d, k) { return !(k in d) || d[k] is bool; }
+    function validProfile(d) {
+      return d.keys().hasOnly(['v', 'state', 'board', 'stage', 'appearing', 'passYear', 'marks10', 'stream', 'subjects',
+                                'pct12', 'pcm', 'pcb', 'diplomaPct', 'category', 'pwd', 'dob', 'updated'])
+        && d.v == 1 && d.stage in ['10', '12', 'diploma'] && d.updated == request.time
+        && optStr(d, 'state', 2) && optStr(d, 'board', 8) && optStr(d, 'stream', 12) && optStr(d, 'category', 16)
+        && (!('dob' in d) || (d.dob is string && d.dob.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+        && (!('passYear' in d) || (d.passYear is int && d.passYear >= 1990 && d.passYear <= 2100))
+        && (!('subjects' in d) || (d.subjects is list && d.subjects.size() <= 10))
+        && optBool(d, 'appearing') && optBool(d, 'pwd')
+        && pct(d, 'marks10') && pct(d, 'pct12') && pct(d, 'pcm') && pct(d, 'pcb') && pct(d, 'diplomaPct');
+    }
+    match /users/{uid}/profile/{id} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && id == 'main' && validProfile(request.resource.data);
+    }
+
     // admins/*: no client access at all (the admin list is edited in the console).
     // Everything else is denied by default.
   }

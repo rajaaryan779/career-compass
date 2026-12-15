@@ -1,6 +1,6 @@
 // Firebase glue (window.fb from firebase.js): content loading (with offline cache), auth, saved items, quiz scores.
 const { db, auth, collection, getDocs, doc, setDoc, deleteDoc, addDoc, serverTimestamp, query, orderBy, limit,
-  signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } = window.fb;
+  signOut, onAuthStateChanged } = window.fb;
 let user = null, saved = new Set();
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]);
 const ukey = k => encodeURIComponent(k); // doc ids can't contain "/"
@@ -35,9 +35,10 @@ async function setUser(u) {
     (await getDocs(mine('saved'))).forEach(d => saved.add(d.data().key));
   }
   renderAuthBtn(); decorate(); renderSaved();
+  CCAccount.setUser(user);
 }
 
-/* ---------- auth (email + password, small prompt UI) ---------- */
+/* ---------- auth: the login page and profile live in account.js ---------- */
 function renderAuthBtn() {
   let b = document.getElementById('authBtn');
   if (!b) {
@@ -45,31 +46,8 @@ function renderAuthBtn() {
     b.style.cssText = 'border:none;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;background:#fff;color:#8E0E44';
     document.querySelector('header').appendChild(b);
   }
-  b.textContent = user ? 'Logout' : 'Login';
-  b.onclick = () => user ? signOut(auth) : loginForm();
-}
-function loginForm() {
-  const d = document.createElement('div');
-  d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center';
-  d.innerHTML = `<form style="background:#fff;padding:20px;border-radius:12px;width:min(320px,90vw);display:grid;gap:10px">
-    <b>Login / Sign up</b>
-    <input name="e" type="email" placeholder="Email" required style="padding:10px">
-    <input name="p" type="password" placeholder="Password (min 6 chars)" minlength="6" required style="padding:10px">
-    <div id="lfMsg" style="color:#c00;font-size:13px"></div>
-    <button data-m="in" style="padding:10px;background:#8E0E44;color:#fff;border:0;border-radius:8px">Login</button>
-    <button data-m="up" style="padding:10px;border:1px solid #8E0E44;background:#fff;border-radius:8px">Create account</button>
-    <button data-m="x" type="button" style="border:0;background:none">Cancel</button></form>`;
-  document.body.appendChild(d);
-  const f = d.querySelector('form'), msg = d.querySelector('#lfMsg');
-  let mode = 'in';
-  f.querySelectorAll('button').forEach(b => b.onclick = () => { mode = b.dataset.m; if (mode === 'x') d.remove(); });
-  f.onsubmit = async ev => {
-    ev.preventDefault();
-    try {
-      await (mode === 'up' ? createUserWithEmailAndPassword : signInWithEmailAndPassword)(auth, f.e.value, f.p.value);
-      d.remove();
-    } catch (e) { msg.textContent = e.code.replace('auth/', '').replace(/-/g, ' '); }
-  };
+  b.innerHTML = user ? CCAccount.logoutLabel() : CCAccount.loginLabel();
+  b.onclick = () => user ? signOut(auth) : CCAccount.openLogin();
 }
 
 /* ---------- saved items: a star on every card ---------- */
@@ -89,7 +67,7 @@ function decorate() {
       st.style.cssText = 'cursor:pointer;font-size:18px;flex-shrink:0';
       st.onclick = async e => {
         e.stopPropagation();
-        if (!user) return alert('Login to save items');
+        if (!user) return CCAccount.openLogin();
         const i = cardInfo(card);
         const ref = doc(db, 'users', user.uid, 'saved', ukey(i.key));
         if (saved.has(i.key)) { saved.delete(i.key); await deleteDoc(ref); }
