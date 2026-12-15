@@ -713,11 +713,14 @@ function collegeRow(c, idx){
       ${block('🎓', '<span lang-block="mr">अभ्यासक्रम</span><span lang-block="hi">पाठ्यक्रम</span><span lang-block="en">Courses</span>', c.programs)}
       ${block('📘', '<span lang-block="mr">अभ्यासक्रम रचना</span><span lang-block="hi">पाठ्यक्रम संरचना</span><span lang-block="en">Curriculum</span>', c.curriculum)}
       ${block('🎭', '<span lang-block="mr">इतर उपक्रम</span><span lang-block="hi">अन्य गतिविधियां</span><span lang-block="en">Other Activities</span>', c.activities)}
+      <div class="josaa-slot"></div>
     </div>
   </td>`;
 
   tr.addEventListener('click', ()=>{
     trDetail.style.display = trDetail.style.display==='none' ? 'table-row' : 'none';
+    const slot = trDetail.querySelector('.josaa-slot');
+    if (slot && !slot.dataset.done && self.CCJosaaHTML) { slot.innerHTML = self.CCJosaaHTML(c.name); slot.dataset.done = '1'; }
   });
   return [tr, trDetail];
 }
