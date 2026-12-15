@@ -1,0 +1,78 @@
+// Original practice questions (not copied from any real paper). Q(question, options, correctAnswerText, explanation)
+// `correct` is derived from the answer text so the index can't be mis-typed.
+const Q = (q, options, ans, explain) => {
+  const correct = options.indexOf(ans);
+  if (correct < 0) throw new Error('answer not in options: ' + q);
+  return { q, options, correct, explain };
+};
+
+export const extra = {
+  'MHT-CET': [
+    Q('The derivative of x³ at x = 2 is:', ['6', '8', '12', '16'], '12', 'd/dx(x³) = 3x², and 3·2² = 12.'),
+    Q('The value of ∫₀¹ 2x dx is:', ['0', '1', '2', '1/2'], '1', '∫2x dx = x²; from 0 to 1 gives 1.'),
+    Q('The sum of the roots of x² − 5x + 6 = 0 is:', ['5', '6', '−5', '1'], '5', 'Sum of roots = −b/a = 5 (the roots are 2 and 3).'),
+    Q('sin 30° + cos 60° equals:', ['0', '1/2', '1', '2'], '1', 'sin 30° = 1/2 and cos 60° = 1/2, so the sum is 1.'),
+    Q('In how many ways can the letters of the word BAT be arranged?', ['3', '6', '9', '12'], '6', '3! = 6, since all letters are different.'),
+    Q('A fair coin is tossed twice. The probability of getting two heads is:', ['1/2', '1/4', '1/3', '3/4'], '1/4', 'Four equally likely outcomes (HH, HT, TH, TT); one is HH.'),
+    Q('The distance between the points (0, 0) and (3, 4) is:', ['5', '7', '4', '3'], '5', '√(3² + 4²) = √25 = 5.'),
+    Q('A 2 kg body moves at 3 m/s. Its kinetic energy is:', ['6 J', '9 J', '12 J', '18 J'], '9 J', 'KE = ½mv² = ½ × 2 × 9 = 9 J.'),
+    Q('A current of 2 A flows through a 5 Ω resistor. The potential difference across it is:', ['2.5 V', '7 V', '10 V', '25 V'], '10 V', 'Ohm\'s law: V = IR = 2 × 5 = 10 V.'),
+    Q('A stone is dropped from rest from a height of 19.6 m (g = 9.8 m/s²). The time to reach the ground is:', ['1 s', '2 s', '3 s', '4 s'], '2 s', 'h = ½gt², so t = √(2h/g) = √(39.2/9.8) = 2 s.'),
+    Q('The speed of light in vacuum is approximately:', ['3 × 10⁶ m/s', '3 × 10⁸ m/s', '3 × 10¹⁰ m/s', '3 × 10⁵ m/s'], '3 × 10⁸ m/s', 'c ≈ 3 × 10⁸ m/s.'),
+    Q('The atomic number of carbon is:', ['4', '6', '8', '12'], '6', 'Carbon has 6 protons, so its atomic number is 6.'),
+    Q('The pH of a 0.01 M solution of the strong acid HCl is:', ['1', '2', '7', '12'], '2', 'pH = −log[H⁺] = −log(10⁻²) = 2.'),
+    Q('The chemical formula of common table salt is:', ['KCl', 'NaCl', 'CaCl₂', 'NaOH'], 'NaCl', 'Table salt is sodium chloride, NaCl.'),
+    Q('The molar mass of water (H = 1, O = 16) is:', ['16 g/mol', '17 g/mol', '18 g/mol', '20 g/mol'], '18 g/mol', '2 × 1 + 16 = 18 g/mol.'),
+  ],
+  NEET: [
+    Q('Which cell organelle is called the powerhouse of the cell?', ['Ribosome', 'Mitochondrion', 'Golgi body', 'Lysosome'], 'Mitochondrion', 'Mitochondria produce most of the cell\'s ATP by aerobic respiration.'),
+    Q('In DNA, adenine pairs with:', ['Guanine', 'Cytosine', 'Thymine', 'Uracil'], 'Thymine', 'A pairs with T (two hydrogen bonds); G pairs with C (three).'),
+    Q('The number of chromosomes in a normal human somatic cell is:', ['23', '44', '46', '48'], '46', 'Humans have 23 pairs, so 46 chromosomes.'),
+    Q('Photosynthesis takes place in the:', ['Mitochondria', 'Chloroplast', 'Nucleus', 'Vacuole'], 'Chloroplast', 'Chloroplasts contain chlorophyll, which captures light energy.'),
+    Q('Haemoglobin contains which metal?', ['Iron', 'Copper', 'Zinc', 'Magnesium'], 'Iron', 'The haem group of haemoglobin contains Fe²⁺, which binds oxygen.'),
+    Q('The structural and functional unit of the kidney is the:', ['Neuron', 'Nephron', 'Alveolus', 'Villus'], 'Nephron', 'Each kidney has about a million nephrons that filter blood.'),
+    Q('Which blood group is considered the universal red-cell donor?', ['A⁺', 'AB⁺', 'O⁻', 'B⁻'], 'O⁻', 'O⁻ red cells lack A, B and Rh antigens, so they are widely compatible.'),
+    Q('The enzyme that unwinds the DNA double helix during replication is:', ['DNA ligase', 'Helicase', 'Primase', 'Polymerase'], 'Helicase', 'Helicase breaks the hydrogen bonds between the two strands.'),
+    Q('The light reactions of photosynthesis produce:', ['Glucose and CO₂', 'ATP and NADPH', 'Starch only', 'Pyruvate and NADH'], 'ATP and NADPH', 'ATP and NADPH made in the light reactions power the Calvin cycle.'),
+    Q('A force acts on a 5 kg body and gives it an acceleration of 2 m/s². The force is:', ['2.5 N', '7 N', '10 N', '20 N'], '10 N', 'F = ma = 5 × 2 = 10 N.'),
+    Q('A lens has a focal length of 50 cm. Its power is:', ['+0.5 D', '+2 D', '+5 D', '+50 D'], '+2 D', 'P = 1/f (in metres) = 1/0.5 = +2 D.'),
+    Q('The hybridisation of carbon in methane (CH₄) is:', ['sp', 'sp²', 'sp³', 'dsp²'], 'sp³', 'Carbon forms four sigma bonds, so it is sp³ hybridised (tetrahedral).'),
+    Q('Which gas is released when zinc reacts with dilute HCl?', ['Oxygen', 'Hydrogen', 'Chlorine', 'Carbon dioxide'], 'Hydrogen', 'Zn + 2HCl → ZnCl₂ + H₂↑.'),
+    Q('Avogadro\'s number is approximately:', ['6.022 × 10²³', '6.022 × 10²⁰', '3.0 × 10⁸', '9.1 × 10⁻³¹'], '6.022 × 10²³', 'One mole contains 6.022 × 10²³ particles.'),
+    Q('Deficiency of which vitamin causes scurvy?', ['Vitamin A', 'Vitamin B₁₂', 'Vitamin C', 'Vitamin D'], 'Vitamin C', 'Lack of vitamin C impairs collagen formation, causing scurvy.'),
+  ],
+  CAT: [
+    Q('What is 20% of 250?', ['25', '40', '50', '60'], '50', '0.20 × 250 = 50.'),
+    Q('The simple interest on ₹1,000 at 10% per annum for 2 years is:', ['₹100', '₹200', '₹210', '₹220'], '₹200', 'SI = P·R·T/100 = 1000 × 10 × 2 / 100 = ₹200.'),
+    Q('A 120 m long train runs at 60 km/h. How long does it take to pass a pole?', ['6 s', '7.2 s', '8 s', '10 s'], '7.2 s', '60 km/h = 50/3 m/s; time = 120 ÷ (50/3) = 7.2 s.'),
+    Q('The average of 10, 20, 30, 40 and 50 is:', ['25', '30', '35', '150'], '30', 'Sum = 150; 150 ÷ 5 = 30.'),
+    Q('If x + y = 10 and xy = 21, then x² + y² equals:', ['42', '58', '79', '100'], '58', 'x² + y² = (x + y)² − 2xy = 100 − 42 = 58.'),
+    Q('A can finish a job in 10 days and B in 15 days. Working together, they finish it in:', ['5 days', '6 days', '8 days', '12.5 days'], '6 days', 'Combined rate = 1/10 + 1/15 = 1/6 per day.'),
+    Q('Two numbers are in the ratio 3 : 5 and their sum is 40. The larger number is:', ['15', '20', '25', '30'], '25', 'Each part = 40 ÷ 8 = 5, so the larger is 5 × 5 = 25.'),
+    Q('An article bought for ₹800 is sold for ₹920. The profit percentage is:', ['12%', '15%', '18%', '20%'], '15%', 'Profit = 120; 120 ÷ 800 × 100 = 15%.'),
+    Q('How many positive factors does 36 have?', ['6', '8', '9', '12'], '9', '36 = 2² × 3², so factors = (2 + 1)(2 + 1) = 9.'),
+    Q('Find the next term: 2, 6, 12, 20, 30, ?', ['38', '40', '42', '44'], '42', 'Terms are n(n + 1): 1·2, 2·3, 3·4, 4·5, 5·6, so the next is 6·7 = 42.'),
+    Q('The compound interest on ₹1,000 at 10% per annum for 2 years is:', ['₹200', '₹205', '₹210', '₹220'], '₹210', 'Amount = 1000 × 1.1² = 1210; CI = 1210 − 1000 = ₹210.'),
+    Q('A is taller than B, and B is taller than C. Who is the shortest?', ['A', 'B', 'C', 'Cannot be determined'], 'C', 'A > B > C, so C is the shortest.'),
+    Q('Choose the antonym of "benevolent":', ['Kind', 'Malevolent', 'Generous', 'Gentle'], 'Malevolent', 'Benevolent means well-meaning; malevolent means wishing harm.'),
+    Q('Choose the correctly spelt word:', ['Accomodate', 'Acommodate', 'Accommodate', 'Acomodate'], 'Accommodate', 'The correct spelling has double c and double m.'),
+    Q('The value of log₂ 32 is:', ['4', '5', '6', '16'], '5', '2⁵ = 32, so log₂ 32 = 5.'),
+  ],
+  GATE: [
+    Q('The worst-case time complexity of binary search on a sorted array of n elements is:', ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], 'O(log n)', 'Each step halves the search range.'),
+    Q('Which data structure follows the LIFO principle?', ['Queue', 'Stack', 'Array', 'Heap'], 'Stack', 'Last in, first out: the most recently pushed item is popped first.'),
+    Q('The binary representation of decimal 13 is:', ['1011', '1101', '1110', '1001'], '1101', '13 = 8 + 4 + 1 = 1101₂.'),
+    Q('The number of edges in the complete graph K₅ is:', ['5', '10', '15', '20'], '10', 'n(n − 1)/2 = 5 × 4 / 2 = 10.'),
+    Q('The determinant of the matrix [[1, 2], [3, 4]] is:', ['−2', '2', '10', '−10'], '−2', 'ad − bc = 1·4 − 2·3 = −2.'),
+    Q('The eigenvalues of the matrix [[2, 0], [0, 3]] are:', ['2 and 3', '0 and 5', '1 and 6', '−2 and −3'], '2 and 3', 'For a diagonal matrix the eigenvalues are the diagonal entries.'),
+    Q('The maximum number of nodes in a binary tree of height 3 (root at height 0) is:', ['7', '8', '15', '16'], '15', '2^(h+1) − 1 = 2⁴ − 1 = 15.'),
+    Q('In Boolean algebra, A + A·B simplifies to:', ['A', 'B', 'A·B', 'A + B'], 'A', 'Absorption law: A + AB = A(1 + B) = A.'),
+    Q('The worst-case time complexity of bubble sort is:', ['O(n)', 'O(n log n)', 'O(n²)', 'O(log n)'], 'O(n²)', 'Up to n(n − 1)/2 comparisons are made on a reverse-sorted input.'),
+    Q('The value of ∫₀^π sin x dx is:', ['0', '1', '2', 'π'], '2', '[−cos x] from 0 to π = 1 − (−1) = 2.'),
+    Q('Two fair dice are thrown. The probability that the sum is 7 is:', ['1/12', '1/6', '1/4', '7/36'], '1/6', 'Six of the 36 outcomes sum to 7, so the probability is 6/36 = 1/6.'),
+    Q('Which OSI layer is mainly responsible for routing packets between networks?', ['Data link', 'Network', 'Transport', 'Session'], 'Network', 'The network layer (IP) handles logical addressing and routing.'),
+    Q('The minimum number of bits needed to represent 256 distinct values is:', ['6', '7', '8', '9'], '8', '2⁸ = 256.'),
+    Q('The derivative of e^(2x) with respect to x is:', ['e^(2x)', '2e^(2x)', '2x·e^(2x)', 'e^(2x)/2'], '2e^(2x)', 'Chain rule: d/dx e^(2x) = e^(2x) · 2.'),
+    Q('The postfix form of the expression A + B * C is:', ['AB+C*', 'ABC*+', 'A+BC*', '+A*BC'], 'ABC*+', 'Multiplication binds tighter: B*C → BC*, then A + that → ABC*+.'),
+  ],
+};

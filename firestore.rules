@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function str(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+
+    // Public learning content: anyone reads, only admins write.
+    match /content/{key} {
+      allow read: if true;
+      allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['json', 'updated']) && str(request.resource.data.json, 900000);
+      allow delete: if isAdmin();
+    }
+
+    // Per-user data: only that user, with strict shape and size limits (no junk, no huge writes).
+    match /users/{uid}/saved/{id} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['key', 'view', 'title'])
+        && str(request.resource.data.key, 400) && str(request.resource.data.view, 40) && str(request.resource.data.title, 300);
+    }
+    match /users/{uid}/scores/{id} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['exam', 'score', 'total', 'created'])
+        && str(request.resource.data.exam, 40)
+        && request.resource.data.score is int && request.resource.data.total is int
+        && request.resource.data.score >= 0 && request.resource.data.score <= request.resource.data.total
+        && request.resource.data.total <= 200
+        && request.resource.data.created == request.time;
+      allow update: if false;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // admins/*: no client access at all (the admin list is edited in the console).
+    // Everything else is denied by default.
+  }
+}

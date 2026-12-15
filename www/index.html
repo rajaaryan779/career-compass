@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>करिअर मार्गदर्शक | Career Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#000000;
+    --ink-soft:#333333;
+    --paper:#FFFFFF;
+    --paper-card:#FFFFFF;
+    --marigold:#2E86C1;
+    --marigold-deep:#000000;
+    --terracotta:#AED6F1;
+    --forest:#000000;
+    --slate:#3D3D3D;
+    --line:#D4E6F1;
+    --blue-soft:#EAF4FB;
+    --red-soft:#E3F0FA;
+    --header-blue:#8E0E44;
+    --header-text:#FFFFFF;
+    --header-accent:#C2185B;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter','Noto Sans Devanagari',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  [lang-block]{display:none;}
+  body.lang-mr [lang-block="mr"],
+  body.lang-hi [lang-block="hi"],
+  body.lang-en [lang-block="en"]{display:inline;}
+  body.lang-mr .devnag, body.lang-hi .devnag{font-family:'Noto Sans Devanagari',sans-serif;}
+  h1,h2,h3,.display{font-family:'Poppins',sans-serif; font-weight:700;}
+  body.lang-mr h1,body.lang-mr h2,body.lang-mr h3,body.lang-mr .display,
+  body.lang-hi h1,body.lang-hi h2,body.lang-hi h3,body.lang-hi .display{
+    font-family:'Noto Serif Devanagari',serif; font-weight:700;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--header-blue); color:var(--header-text);
+    padding:12px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px;
+    border-bottom:3px solid var(--header-accent);
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .mark{
+    width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(135deg,var(--header-blue),var(--header-accent));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700; color:#fff; font-size:16px;
+  }
+  .brand-title{font-size:16px; line-height:1.15;}
+  .brand-title small{display:block; font-weight:400; font-size:11px; opacity:.75; letter-spacing:.03em;}
+  .langbar{display:flex; gap:6px; background:rgba(255,255,255,.18); padding:4px; border-radius:10px;}
+  .langbar button{
+    border:none; background:transparent; color:var(--header-text); opacity:.7;
+    padding:6px 12px; border-radius:8px; font-size:13px; cursor:pointer;
+    font-family:'Noto Sans Devanagari',sans-serif; font-weight:600;
+  }
+  .langbar button.active{background:var(--header-accent); color:#fff; opacity:1;}
+
+  /* ===== Tabs ===== */
+  nav.tabs{
+    position:sticky; top:58px; z-index:40;
+    display:flex; gap:8px; overflow-x:auto;
+    background:#4CC417; border-bottom:1px solid #000000;
+    padding:10px 12px;
+  }
+  nav.tabs button{
+    border:2px solid #000000; background:#FFFFFF; color:#000000; opacity:1;
+    padding:9px 14px; font-size:14px; font-weight:600; cursor:pointer;
+    white-space:nowrap; border-radius:10px;
+  }
+  nav.tabs button.active{background:#000000; color:#FFFFFF; border-color:#000000;}
+
+  main{max-width:1080px; margin:0 auto; padding:26px 18px 80px;}
+  section.view{display:none;}
+  section.view.active{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ===== Hero / journey path ===== */
+  .hero{margin-bottom:34px;}
+  .hero h1{font-size:clamp(24px,4vw,34px); margin:0 0 6px;}
+  .hero p{color:var(--slate); max-width:640px; margin:0 0 24px; font-size:15px;}
+  .path{
+    display:flex; align-items:stretch; gap:0; overflow-x:auto; padding:6px 0 14px;
+  }
+  .node{
+    flex:1; min-width:180px; background:#FFD500; border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 16px; margin-right:14px; position:relative;
+    cursor:pointer; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .node:last-child{margin-right:0;}
+  .node:hover{transform:translateY(-3px); box-shadow:0 8px 20px rgba(27,42,74,.1);}
+  .node::after{
+    content:"→"; position:absolute; right:-20px; top:50%; transform:translateY(-50%);
+    color:var(--marigold-deep); font-size:18px; font-weight:700;
+  }
+  .node:last-child::after{content:"";}
+  .node .num{font-family:'JetBrains Mono',monospace; color:var(--marigold-deep); font-size:12px; font-weight:700;}
+  .node h3{margin:6px 0 4px; font-size:17px;}
+  .node p{margin:0; color:var(--slate); font-size:12.5px; line-height:1.4;}
+
+  .stage-block{margin-top:10px; padding-top:22px; border-top:1px dashed var(--line);}
+  .stage-block h2{font-size:20px; margin:0 0 4px;}
+  .stage-block .sub{color:var(--slate); font-size:13.5px; margin:0 0 16px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    background:#FFD500; border:1px solid var(--line); border-radius:999px;
+    padding:7px 13px; font-size:13px; font-weight:600; color:var(--ink-soft);
+  }
+
+  /* ===== Cards / grids ===== */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin-top:14px;}
+  .card{
+    background:#FFD500; border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px; cursor:pointer;
+  }
+  .card h3{font-size:15.5px; margin:0 0 6px; display:flex; align-items:center; justify-content:space-between; gap:8px; color:#000000;}
+  .card .tag{
+    font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px;
+    background:rgba(0,0,0,.08); color:#000000; letter-spacing:.02em; flex-shrink:0;
+  }
+  .card p{margin:0; font-size:12.5px; color:#000000; line-height:1.5;}
+  .card .detail{
+    display:none; margin-top:10px; padding-top:10px; border-top:1px dashed rgba(0,0,0,.2);
+    font-size:12.5px; color:#000000; line-height:1.6;
+  }
+  .card.open .detail{display:block;}
+  .card .detail b{color:#000000;}
+
+  section.block-title{margin-top:36px;}
+  section.block-title h2{font-size:19px; margin:0 0 2px;}
+  section.block-title .sub{color:var(--slate); font-size:13px; margin:0 0 4px;}
+
+  /* ===== Table (colleges) ===== */
+  .filters{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0;}
+  .filters select, .filters input{
+    border:1px solid var(--line); border-radius:9px; padding:8px 10px; font-size:13px;
+    background:#fff; color:var(--ink); font-family:inherit;
+  }
+  .tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:#fff;}
+  table{border-collapse:collapse; width:100%; font-size:12.8px; min-width:820px;}
+  thead th{
+    text-align:left; background:var(--ink); color:#fff; padding:10px 12px; font-weight:600;
+    position:sticky; top:0;
+  }
+  tbody td{padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tbody tr:hover{background:var(--red-soft);}
+  .pill{display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px;}
+  .pill.gov{background:rgba(31,97,141,.15); color:var(--forest);}
+  .pill.auto{background:rgba(46,134,193,.18); color:var(--marigold-deep);}
+  .pill.pvt{background:rgba(27,75,114,.15); color:var(--ink);}
+  .pill.agri{background:rgba(74,122,153,.15); color:var(--slate);}
+
+  .notice{
+    background:var(--red-soft); border:1px solid var(--marigold); border-radius:10px;
+    padding:10px 14px; font-size:12.5px; color:var(--marigold-deep); margin:14px 0;
+    display:flex; gap:8px; align-items:flex-start;
+  }
+  .notice b{color:#000000;}
+
+  /* Reservation table */
+  .res-tbl td, .res-tbl th{text-align:center;}
+  .res-tbl td:first-child, .res-tbl th:first-child{text-align:left;}
+
+  footer{text-align:center; padding:30px 18px 60px; color:var(--slate); font-size:12px;}
+
+  ::selection{background:var(--marigold); color:#fff;}
+  @media (max-width:640px){
+    .brand-title{font-size:14px;}
+    nav.tabs{top:52px;}
+  }
+</style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8E0E44"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<body class="lang-mr">
+
+<header>
+  <div class="brand">
+    <div class="mark">CC</div>
+    <div class="brand-title">
+      <span lang-block="mr">करिअर होकायंत्र</span>
+      <span lang-block="hi">करियर कम्पास</span>
+      <span lang-block="en">Career Compass</span>
+      <small><span lang-block="mr">विद्यार्थी व पालकांसाठी मार्गदर्शक</span><span lang-block="hi">छात्रों और अभिभावकों के लिए मार्गदर्शक</span><span lang-block="en">A guide for students &amp; parents</span></small>
+    </div>
+  </div>
+  <div class="langbar">
+    <button data-lang="mr" class="active">मराठी</button>
+    <button data-lang="hi">हिंदी</button>
+    <button data-lang="en">English</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-view="home">
+    <span lang-block="mr">मुख्यपृष्ठ</span><span lang-block="hi">होम</span><span lang-block="en">Home</span>
+  </button>
+  <button class="tab-btn" data-view="exams">
+    <span lang-block="mr">प्रवेश परीक्षा</span><span lang-block="hi">प्रवेश परीक्षा</span><span lang-block="en">Entrance Exams</span>
+  </button>
+  <button class="tab-btn" data-view="practice">
+    <span lang-block="mr">सराव चाचणी</span><span lang-block="hi">अभ्यास परीक्षा</span><span lang-block="en">Practice Test</span>
+  </button>
+  <button class="tab-btn" data-view="govjobs">
+    <span lang-block="mr">सरकारी व संरक्षण भरती</span><span lang-block="hi">सरकारी व रक्षा भर्ती</span><span lang-block="en">Govt & Defence Jobs</span>
+  </button>
+  <button class="tab-btn" data-view="careers">
+    <span lang-block="mr">करिअर क्षेत्रे</span><span lang-block="hi">करियर क्षेत्र</span><span lang-block="en">Career Fields</span>
+  </button>
+  <button class="tab-btn" data-view="degreejobs">
+    <span lang-block="mr">पदवी व नोकऱ्या</span><span lang-block="hi">डिग्री व नौकरियां</span><span lang-block="en">Degrees & Jobs</span>
+  </button>
+  <button class="tab-btn" data-view="newcourses">
+    <span lang-block="mr">नवीन अभ्यासक्रम</span><span lang-block="hi">नए पाठ्यक्रम</span><span lang-block="en">New-Age Courses</span>
+  </button>
+  <button class="tab-btn" data-view="othercareers">
+    <span lang-block="mr">इतर करिअर</span><span lang-block="hi">अन्य करियर</span><span lang-block="en">More Careers</span>
+  </button>
+  <button class="tab-btn" data-view="colleges">
+    <span lang-block="mr">महाविद्यालये</span><span lang-block="hi">कॉलेज</span><span lang-block="en">Colleges</span>
+  </button>
+  <button class="tab-btn" data-view="collegetypes">
+    <span lang-block="mr">महाविद्यालय प्रकार</span><span lang-block="hi">कॉलेज प्रकार</span><span lang-block="en">College Types</span>
+  </button>
+  <button class="tab-btn" data-view="granted">
+    <span lang-block="mr">अनुदानित / विना अनुदानित</span><span lang-block="hi">अनुदानित / गैर-अनुदानित</span><span lang-block="en">Granted / Non-Granted</span>
+  </button>
+  <button class="tab-btn" data-view="distance">
+    <span lang-block="mr">दूरस्थ शिक्षण</span><span lang-block="hi">दूरस्थ शिक्षा</span><span lang-block="en">Distance Education</span>
+  </button>
+  <button class="tab-btn" data-view="scholarships">
+    <span lang-block="mr">शिष्यवृत्ती</span><span lang-block="hi">छात्रवृत्ति</span><span lang-block="en">Scholarships</span>
+  </button>
+  <button class="tab-btn" data-view="loan">
+    <span lang-block="mr">शिक्षण कर्ज</span><span lang-block="hi">शिक्षा ऋण</span><span lang-block="en">Education Loan</span>
+  </button>
+  <button class="tab-btn" data-view="abroad">
+    <span lang-block="mr">परदेश शिक्षण</span><span lang-block="hi">विदेश शिक्षा</span><span lang-block="en">Study Abroad</span>
+  </button>
+</nav>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <h1><span lang-block="mr">तुमचा पुढचा टप्पा निवडा</span><span lang-block="hi">अपना अगला पड़ाव चुनें</span><span lang-block="en">Choose your next stage</span></h1>
+    <p>
+      <span lang-block="mr">दहावी, बारावी, पदवी किंवा पदव्युत्तर — प्रत्येक टप्प्यावर कोणत्या परीक्षा, कोणती महाविद्यालये आणि कोणते पर्याय उपलब्ध आहेत हे इथे एका ठिकाणी बघा.</span>
+      <span lang-block="hi">दसवीं, बारहवीं, स्नातक या स्नातकोत्तर — हर चरण पर कौन सी परीक्षाएं, कौन से कॉलेज और कौन से विकल्प उपलब्ध हैं, यह सब एक ही जगह देखें।</span>
+      <span lang-block="en">After 10th, 12th, graduation, or a master's degree — see every exam, college and option for your stage in one place.</span>
+    </p>
+    <div class="path" id="pathNodes"></div>
+  </div>
+
+  <div id="stageBlocks"></div>
+
+  <div class="notice">
+    <span>ℹ️</span>
+    <span>
+      <span lang-block="mr"><b>टीप:</b> परीक्षा पात्रता व तारखा ऑगस्ट २०२६ पर्यंतच्या अधिकृत/विश्वासार्ह स्रोतांनुसार अद्ययावत केल्या आहेत. महाविद्यालयीन कट-ऑफ, फी व प्लेसमेंटची आकडेवारी मात्र नमुना/अंदाजे स्वरूपाची आहे — ही दरवर्षी बदलते व थेट अ‍ॅपद्वारे स्वयंचलितपणे मिळवता येत नाही (शासकीय/महाविद्यालयीन संकेतस्थळे स्क्रॅपिंगला परवानगी देत नाहीत). अंतिम प्रवेशापूर्वी CET सेल, JoSAA, GATE, CAT व संबंधित महाविद्यालयाच्या अधिकृत संकेतस्थळावर खात्री करा.</span>
+      <span lang-block="hi"><b>नोट:</b> परीक्षा पात्रता व तिथियां अगस्त 2026 तक के आधिकारिक/विश्वसनीय स्रोतों के अनुसार अद्यतन हैं। कॉलेज कट-ऑफ, फीस व प्लेसमेंट डेटा नमूना/अनुमानित है — यह हर साल बदलता है और सीधे ऐप द्वारा स्वचालित रूप से नहीं लिया जा सकता (सरकारी/कॉलेज वेबसाइटें स्क्रैपिंग की अनुमति नहीं देतीं)। अंतिम प्रवेश से पहले CET सेल, JoSAA, GATE, CAT व संबंधित कॉलेज की आधिकारिक वेबसाइट पर पुष्टि करें।</span>
+      <span lang-block="en"><b>Note:</b> Exam eligibility and dates are updated from official/reliable sources as of August 2026. College cutoff, fee and placement figures are sample/indicative — these change every year and can't be auto-fetched directly by this app (government/college sites don't allow scraping). Verify with CET Cell, JoSAA, GATE, CAT and the college's official website before final admission.</span>
+    </span>
+  </div>
+</section>
+
+<!-- ================= EXAMS ================= -->
+<section class="view" id="view-exams">
+  <div class="block-title">
+    <h2><span lang-block="mr">प्रवेश परीक्षा</span><span lang-block="hi">प्रवेश परीक्षाएं</span><span lang-block="en">Entrance Exams</span></h2>
+    <p class="sub"><span lang-block="mr">पात्रता, स्वरूप व अर्ज कालावधीसाठी कार्डवर क्लिक करा</span><span lang-block="hi">पात्रता, प्रारूप और आवेदन अवधि के लिए कार्ड पर क्लिक करें</span><span lang-block="en">Click a card for eligibility, format and application window</span></p>
+  </div>
+  <div class="grid" id="examsGrid"></div>
+</section>
+
+<!-- ================= PRACTICE TEST ================= -->
+<section class="view" id="view-practice">
+  <div class="block-title">
+    <h2><span lang-block="mr">मागील वर्षांची अधिकृत प्रश्नपत्रिका — कुठे मिळेल</span><span lang-block="hi">पिछले वर्षों के आधिकारिक प्रश्नपत्र — कहां मिलेंगे</span><span lang-block="en">Official Previous-Year Papers — Where to Get Them</span></h2>
+  </div>
+  <div class="notice"><span>⚠️</span><span>
+    <span lang-block="mr">आम्ही खोट्या किंवा चुकीच्या "जुन्या प्रश्नपत्रिका" इथे दाखवत नाही — चुकीचे प्रश्न/उत्तरे खऱ्या समजून अभ्यास केल्यास नुकसान होऊ शकते, शिवाय वास्तविक प्रश्नपत्रिका कॉपीराइटने संरक्षित असतात. त्याऐवजी अस्सल मागील प्रश्नपत्रिकांसाठी खालील अधिकृत स्रोतांना भेट द्या.</span>
+    <span lang-block="hi">हम यहां झूठे या गलत "पुराने प्रश्नपत्र" नहीं दिखाते — गलत प्रश्न/उत्तर असली समझकर अभ्यास करने से नुकसान हो सकता है, साथ ही वास्तविक प्रश्नपत्र कॉपीराइट से सुरक्षित होते हैं। इसके बजाय असली पिछले प्रश्नपत्रों हेतु नीचे दिए आधिकारिक स्रोतों पर जाएं।</span>
+    <span lang-block="en">We don't show fake or unverified "old papers" here — studying wrong questions/answers believing them real could actively hurt your prep, and real papers are copyrighted anyway. Visit the official sources below for genuine previous-year papers instead.</span>
+  </span></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">परीक्षा</span><span lang-block="hi">परीक्षा</span><span lang-block="en">Exam</span></th>
+        <th><span lang-block="mr">अधिकृत मागील प्रश्नपत्रिका कुठे मिळतील</span><span lang-block="hi">आधिकारिक पिछले प्रश्नपत्र कहां मिलेंगे</span><span lang-block="en">Where to Find Official Past Papers</span></th>
+      </tr></thead>
+      <tbody id="pastPaperRows"></tbody>
+    </table>
+  </div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">MPSC राज्यसेवा — अभ्यासक्रम व परीक्षा स्वरूप (सुधारित २०२६ पॅटर्न)</span><span lang-block="hi">MPSC राज्यसेवा — पाठ्यक्रम व परीक्षा प्रारूप (संशोधित 2026 पैटर्न)</span><span lang-block="en">MPSC Rajyaseva — Syllabus & Exam Pattern (Revised 2026 Pattern)</span></h2>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">टप्पा</span><span lang-block="hi">चरण</span><span lang-block="en">Stage</span></th>
+        <th><span lang-block="mr">रचना</span><span lang-block="hi">संरचना</span><span lang-block="en">Structure</span></th>
+        <th><span lang-block="mr">गुण</span><span lang-block="hi">अंक</span><span lang-block="en">Marks</span></th>
+      </tr></thead>
+      <tbody id="mpscSyllabusRows"></tbody>
+    </table>
+  </div>
+  <div class="notice"><span>ℹ️</span><span>
+    <span lang-block="mr">२०२६ पासून मुख्य परीक्षेतील पर्यायी विषय रद्द झाला असून सर्व उमेदवारांसाठी एकसमान सामान्य अध्ययन, निबंध व भाषा पेपर लागू आहेत.</span>
+    <span lang-block="hi">2026 से मुख्य परीक्षा में वैकल्पिक विषय हटा दिया गया है, अब सभी उम्मीदवारों हेतु समान सामान्य अध्ययन, निबंध व भाषा पेपर लागू हैं।</span>
+    <span lang-block="en">Since 2026, the optional subject has been removed from Mains — all candidates now face the same General Studies, Essay and Language papers.</span>
+  </span></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">UPSC नागरी सेवा परीक्षा — प्रक्रिया</span><span lang-block="hi">UPSC सिविल सेवा परीक्षा — प्रक्रिया</span><span lang-block="en">UPSC Civil Services Exam — Procedure</span></h2>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">टप्पा</span><span lang-block="hi">चरण</span><span lang-block="en">Stage</span></th>
+        <th><span lang-block="mr">रचना</span><span lang-block="hi">संरचना</span><span lang-block="en">Structure</span></th>
+        <th><span lang-block="mr">गुण</span><span lang-block="hi">अंक</span><span lang-block="en">Marks</span></th>
+      </tr></thead>
+      <tbody id="upscProcedureRows"></tbody>
+    </table>
+  </div>
+  <div class="notice"><span>ℹ️</span><span>
+    <span lang-block="mr">पूर्व परीक्षेचे गुण अंतिम गुणवत्ता यादीत मोजले जात नाहीत — ती फक्त मुख्य परीक्षेसाठी पात्रता चाळणी आहे. अंतिम क्रमवारी मुख्य परीक्षा (१,७५०) + मुलाखत (२७५) = एकूण २,०२५ गुणांवर ठरते.</span>
+    <span lang-block="hi">प्रारंभिक परीक्षा के अंक अंतिम मेरिट सूची में नहीं गिने जाते — यह केवल मुख्य परीक्षा हेतु छंटनी है। अंतिम रैंकिंग मुख्य परीक्षा (1,750) + साक्षात्कार (275) = कुल 2,025 अंकों पर तय होती है।</span>
+    <span lang-block="en">Prelims marks don't count toward the final merit list — it's only a screening filter for Mains. Final ranking is based on Mains (1,750) + Interview (275) = 2,025 total marks.</span>
+  </span></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">सराव प्रश्नमंजुषा (मूळ सराव प्रश्न — निकाल त्वरित)</span><span lang-block="hi">अभ्यास प्रश्नोत्तरी (मूल अभ्यास प्रश्न — तुरंत परिणाम)</span><span lang-block="en">Practice Quiz (Original Practice Questions — Instant Result)</span></h2>
+    <p class="sub"><span lang-block="mr">⚠️ हे प्रश्न या अ‍ॅपसाठी खास तयार केलेले सराव प्रश्न आहेत — ते खऱ्या मागील प्रश्नपत्रिकेतील प्रश्न नाहीत, फक्त सराव व स्वरूप समजण्यासाठी.</span><span lang-block="hi">⚠️ ये प्रश्न इस ऐप हेतु विशेष रूप से बनाए गए अभ्यास प्रश्न हैं — ये असली पिछले प्रश्नपत्र के प्रश्न नहीं हैं, केवल अभ्यास व प्रारूप समझने हेतु।</span><span lang-block="en">⚠️ These are original practice questions written for this app — not real past-paper questions, meant only for practice and to get a feel for the format.</span></p>
+  </div>
+  <div class="chip-row" id="quizExamChips"></div>
+  <div id="quizArea" style="margin-top:16px;"></div>
+
+</section>
+
+<!-- ================= GOVT & DEFENCE JOBS ================= -->
+<section class="view" id="view-govjobs">
+  <div class="block-title">
+    <h2><span lang-block="mr">सरकारी व संरक्षण भरती — पात्रता, वय व परीक्षेचे टप्पे</span><span lang-block="hi">सरकारी व रक्षा भर्ती — पात्रता, आयु व परीक्षा के चरण</span><span lang-block="en">Government & Defence Recruitment — Qualification, Age & Exam Stages</span></h2>
+    <p class="sub"><span lang-block="mr">👆 कार्डवर टॅप करा — पात्रता, वयोमर्यादा, निवड प्रक्रिया व संकेतस्थळ दिसेल</span><span lang-block="hi">👆 कार्ड पर टैप करें — पात्रता, आयु सीमा, चयन प्रक्रिया व वेबसाइट दिखेगी</span><span lang-block="en">👆 Tap a card for qualification, age limit, selection stages and website</span></p>
+  </div>
+  <div class="notice"><span>ℹ️</span><span>
+    <span lang-block="mr">वयोमर्यादा, गुणांची अट व जागा दरवर्षी बदलतात — अर्ज करण्यापूर्वी संबंधित भरतीची अधिकृत जाहिरात (notification) नक्की वाचा. आरक्षित प्रवर्गांना वयात सवलत मिळते.</span><span lang-block="hi">आयु सीमा, अंकों की शर्त व रिक्तियां हर साल बदलती हैं — आवेदन से पहले संबंधित भर्ती की आधिकारिक अधिसूचना (notification) ज़रूर पढ़ें। आरक्षित वर्गों को आयु में छूट मिलती है।</span><span lang-block="en">Age limits, mark requirements and vacancies change every year — always read the official notification before applying. Reserved categories get age relaxation.</span>
+  </span></div>
+  <div class="chip-row" id="govFilterChips"></div>
+  <div class="grid" id="govJobsGrid"></div>
+</section>
+
+<!-- ================= CAREERS ================= -->
+<section class="view" id="view-careers">
+  <div class="block-title">
+    <h2><span lang-block="mr">करिअर क्षेत्रे</span><span lang-block="hi">करियर क्षेत्र</span><span lang-block="en">Career Fields</span></h2>
+    <p class="sub"><span lang-block="mr">टप्प्यानुसार फिल्टर करा</span><span lang-block="hi">चरण अनुसार फ़िल्टर करें</span><span lang-block="en">Filter by stage</span></p>
+  </div>
+  <div class="chip-row" id="careerFilter"></div>
+  <div class="grid" id="careersGrid"></div>
+</section>
+
+<!-- ================= DEGREES & JOBS ================= -->
+<section class="view" id="view-degreejobs">
+  <div class="block-title">
+    <h2><span lang-block="mr">CET नंतरच्या सर्व शाखा (अभियांत्रिकी)</span><span lang-block="hi">CET के बाद सभी शाखाएं (इंजीनियरिंग)</span><span lang-block="en">All Branches After CET (Engineering)</span></h2>
+    <p class="sub"><span lang-block="mr">MHT-CET/JEE नंतर निवडता येणाऱ्या सर्व अभियांत्रिकी शाखा</span><span lang-block="hi">MHT-CET/JEE के बाद चुनी जा सकने वाली सभी इंजीनियरिंग शाखाएं</span><span lang-block="en">All engineering branches you can choose after MHT-CET/JEE</span></p>
+  </div>
+  <div class="grid" id="branchesGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">पदवी → नोकरीच्या संधी (कोणत्या पदवीसाठी कोणती नोकरी)</span><span lang-block="hi">डिग्री → नौकरी के अवसर (किस डिग्री के लिए कौन सी नौकरी)</span><span lang-block="en">Degree → Job Opportunities Map</span></h2>
+    <p class="sub"><span lang-block="mr">उद्योग, पदनाम व आवश्यक पदवी</span><span lang-block="hi">उद्योग, पद व आवश्यक डिग्री</span><span lang-block="en">Industry, post/role, and the degree required</span></p>
+  </div>
+  <div class="filters">
+    <input id="fDegreeSearch" type="text" placeholder="🔍 Search degree / job role / industry...">
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">पदवी</span><span lang-block="hi">डिग्री</span><span lang-block="en">Degree Required</span></th>
+        <th><span lang-block="mr">उद्योग/क्षेत्र</span><span lang-block="hi">उद्योग/क्षेत्र</span><span lang-block="en">Industry/Sector</span></th>
+        <th><span lang-block="mr">पदनाम / नोकरीचे स्वरूप</span><span lang-block="hi">पद / नौकरी का विवरण</span><span lang-block="en">Post / Job Description</span></th>
+      </tr></thead>
+      <tbody id="degreeJobRows"></tbody>
+    </table>
+  </div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">सरकारी/स्वायत्त महाविद्यालयांतील नवीन व्यावसायिक अभ्यासक्रम</span><span lang-block="hi">सरकारी/स्वायत्त कॉलेजों के नए व्यावसायिक पाठ्यक्रम</span><span lang-block="en">New Professional Courses at Government/Autonomous Colleges</span></h2>
+    <p class="sub"><span lang-block="mr">अलीकडे सुरू झालेले किंवा मागणी वाढलेले अभ्यासक्रम</span><span lang-block="hi">हाल में शुरू हुए या मांग बढ़े पाठ्यक्रम</span><span lang-block="en">Recently introduced or high-demand emerging courses</span></p>
+  </div>
+  <div class="grid" id="newCoursesGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">बारावीनंतर शाखानिहाय संधी — कला, वाणिज्य, विज्ञान</span><span lang-block="hi">12वीं के बाद शाखा अनुसार अवसर — कला, वाणिज्य, विज्ञान</span><span lang-block="en">After 12th — Stream-wise Options: Arts, Commerce, Science</span></h2>
+  </div>
+  <div class="grid" id="streamGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">सर्जनशील व परफॉर्मिंग आर्ट्स — अभिनय, फॅशन, संगीत</span><span lang-block="hi">रचनात्मक व परफॉर्मिंग आर्ट्स — अभिनय, फैशन, संगीत</span><span lang-block="en">Creative & Performing Arts — Acting, Fashion, Music</span></h2>
+    <p class="sub"><span lang-block="mr">प्रमुख संस्था, अभ्यासक्रम, कालावधी व प्रवेश पद्धत</span><span lang-block="hi">प्रमुख संस्थान, पाठ्यक्रम, अवधि व प्रवेश पद्धति</span><span lang-block="en">Leading institutes, courses, duration, and admission route</span></p>
+  </div>
+  <div class="grid" id="creativeGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">MBA विशेषीकरण</span><span lang-block="hi">MBA विशेषज्ञता</span><span lang-block="en">MBA Specialisations</span></h2>
+  </div>
+  <div class="chip-row" id="mbaSpecChips"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">MBA व इतर पदव्युत्तर अभ्यासक्रम — महाविद्यालये, फी व प्रवेश परीक्षा</span><span lang-block="hi">MBA व अन्य स्नातकोत्तर पाठ्यक्रम — कॉलेज, फीस व प्रवेश परीक्षा</span><span lang-block="en">MBA & Other PG Courses — Colleges, Fees & Entrance Exam</span></h2>
+    <p class="sub"><span lang-block="mr">अभ्यासक्रम, प्रवेश परीक्षा, कालावधी, उदाहरणादाखल महाविद्यालये व अंदाजे फी</span><span lang-block="hi">पाठ्यक्रम, प्रवेश परीक्षा, अवधि, उदाहरण कॉलेज व अनुमानित फीस</span><span lang-block="en">Course, entrance exam, duration, example colleges, and indicative fees</span></p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">अभ्यासक्रम</span><span lang-block="hi">पाठ्यक्रम</span><span lang-block="en">Course</span></th>
+        <th><span lang-block="mr">प्रवेश परीक्षा</span><span lang-block="hi">प्रवेश परीक्षा</span><span lang-block="en">Entrance Exam</span></th>
+        <th><span lang-block="mr">कालावधी</span><span lang-block="hi">अवधि</span><span lang-block="en">Duration</span></th>
+        <th><span lang-block="mr">उदाहरणादाखल महाविद्यालये</span><span lang-block="hi">उदाहरण कॉलेज</span><span lang-block="en">Example Colleges</span></th>
+        <th><span lang-block="mr">अंदाजे फी</span><span lang-block="hi">अनुमानित फीस</span><span lang-block="en">Indicative Fee</span></th>
+      </tr></thead>
+      <tbody id="pgCourseRows"></tbody>
+    </table>
+  </div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">वसतिगृह (Hostel) सुविधा — काय अपेक्षित असते</span><span lang-block="hi">छात्रावास (Hostel) सुविधा — क्या अपेक्षित है</span><span lang-block="en">Hostel Facility — What to Expect</span></h2>
+  </div>
+  <div class="grid" id="hostelInfoGrid"></div>
+
+</section>
+
+<!-- ================= NEW-AGE COURSES ================= -->
+<section class="view" id="view-newcourses">
+  <div class="block-title">
+    <h2><span lang-block="mr">नवीन अभ्यासक्रम — सायबर सिक्युरिटी, डेटा सायन्स, AI व इतर</span><span lang-block="hi">नए पाठ्यक्रम — साइबर सिक्योरिटी, डेटा साइंस, AI व अन्य</span><span lang-block="en">New-Age Courses — Cyber Security, Data Science, AI & More</span></h2>
+    <p class="sub"><span lang-block="mr">👆 कार्डवर टॅप करा — कालावधी, पात्रता, प्रवेश, संस्था, फी व करिअर संधी दिसतील</span><span lang-block="hi">👆 कार्ड पर टैप करें — अवधि, पात्रता, प्रवेश, संस्थान, फीस व करियर अवसर दिखेंगे</span><span lang-block="en">👆 Tap a card for duration, eligibility, admission, institutes, fees and career roles</span></p>
+  </div>
+  <div class="notice"><span>ℹ️</span><span>
+    <span lang-block="mr">नवीन अभ्यासक्रमांची नावे, जागा व फी संस्थेनुसार बदलतात — प्रवेशापूर्वी महाविद्यालय UGC/AICTE मान्यताप्राप्त आहे का व अभ्यासक्रमाला मान्यता आहे का ते तपासा. फी २०२६ च्या यादीतील अंदाजे आकडे आहेत.</span><span lang-block="hi">नए पाठ्यक्रमों के नाम, सीटें व फीस संस्थान अनुसार बदलती हैं — प्रवेश से पहले जांचें कि कॉलेज UGC/AICTE मान्यता प्राप्त है और पाठ्यक्रम को मान्यता है। फीस 2026 की सूचियों के अनुमानित आंकड़े हैं।</span><span lang-block="en">Names, seats and fees of new courses differ by institute — before admission, check that the college is UGC/AICTE recognised and that the programme itself is approved. Fees are approximate figures from 2026 listings.</span>
+  </span></div>
+  <div class="chip-row" id="newCourseChips"></div>
+  <div class="grid" id="newCourseGrid"></div>
+</section>
+
+<!-- ================= MORE CAREERS ================= -->
+<section class="view" id="view-othercareers">
+  <div class="block-title">
+    <h2><span lang-block="mr">इतर करिअर क्षेत्रे — अभ्यासक्रम, संस्था, प्रवेश व पात्रता</span><span lang-block="hi">अन्य करियर क्षेत्र — पाठ्यक्रम, संस्थान, प्रवेश व पात्रता</span><span lang-block="en">More Career Fields — Courses, Institutes, Admission & Requirements</span></h2>
+    <p class="sub"><span lang-block="mr">प्राध्यापक, शास्त्रज्ञ, मीडिया, चित्रपट, कंटेंट क्रिएटर, डिजिटल मार्केटिंग, ललित कला, फोटोग्राफी, अभिनय, अभियांत्रिकी, रसायन व खत उद्योग, शिक्षक (B.Ed), M.A., पायलट, वैमानिक अभियांत्रिकी, ICWA/CMA, SAP — 👆 कार्डवर टॅप करा</span><span lang-block="hi">प्राध्यापक, वैज्ञानिक, मीडिया, फिल्म, कंटेंट क्रिएटर, डिजिटल मार्केटिंग, ललित कला, फोटोग्राफी, अभिनय, इंजीनियरिंग, रसायन व उर्वरक उद्योग, शिक्षक (B.Ed), M.A., पायलट, वैमानिक इंजीनियरिंग, ICWA/CMA, SAP — 👆 कार्ड पर टैप करें</span><span lang-block="en">Professor, scientist, media, film-making, content creation, digital marketing, fine arts, photography, acting, engineering, chemical & fertiliser industry, teaching (B.Ed), M.A., pilot, aeronautical engineering, ICWA/CMA, SAP — 👆 tap a card</span></p>
+  </div>
+  <div class="notice"><span>ℹ️</span><span>
+    <span lang-block="mr">फी, जागा व प्रवेश पद्धती वर्षानुवर्षे बदलतात — संबंधित संस्थेच्या अधिकृत संकेतस्थळावर खात्री करा.</span><span lang-block="hi">फीस, सीटें व प्रवेश पद्धति हर साल बदलती हैं — संबंधित संस्थान की आधिकारिक वेबसाइट पर पुष्टि करें।</span><span lang-block="en">Fees, seats and admission methods change every year — confirm on the institute official website.</span>
+  </span></div>
+  <div class="grid" id="otherCareersGrid"></div>
+</section>
+
+<!-- ================= COLLEGES ================= -->
+<section class="view" id="view-colleges">
+  <div class="block-title">
+    <h2><span lang-block="mr">महाराष्ट्र व भारतातील महाविद्यालये</span><span lang-block="hi">महाराष्ट्र और भारत के कॉलेज</span><span lang-block="en">Colleges in Maharashtra &amp; India</span></h2>
+    <p class="sub"><span lang-block="mr">शासकीय, स्वायत्त (autonomous), कृषी व खाजगी महाविद्यालयांची नमुना यादी</span><span lang-block="hi">सरकारी, स्वायत्त, कृषि और निजी कॉलेजों की नमूना सूची</span><span lang-block="en">Sample list of government, autonomous, agriculture &amp; private colleges</span></p>
+  </div>
+
+  <div class="filters">
+    <select id="fType">
+      <option value="all">🏛 All Types</option>
+      <option value="gov">Government</option>
+      <option value="auto">Autonomous</option>
+      <option value="agri">Agriculture</option>
+      <option value="pvt">Private</option>
+    </select>
+    <select id="fField">
+      <option value="all">📚 All Faculties</option>
+      <option value="Engineering">Engineering</option>
+      <option value="Medical">Medical</option>
+      <option value="Agriculture">Agriculture</option>
+      <option value="Management">Management</option>
+      <option value="Pharmacy">Pharmacy</option>
+      <option value="Arts/Commerce/Science">Arts/Commerce/Science</option>
+    </select>
+    <input id="fSearch" type="text" placeholder="🔍 Search college / city...">
+  </div>
+
+  <p class="sub" style="margin-top:0;"><span lang-block="mr">👆 कोणत्याही ओळीवर टॅप करा — कट-ऑफ ट्रेंड, पदवी/पदव्युत्तर अभ्यासक्रम (प्रवेश क्षमतेसह), अभ्यासक्रम रचना व इतर उपक्रम दिसतील</span><span lang-block="hi">👆 किसी भी पंक्ति पर टैप करें — कट-ऑफ ट्रेंड, डिग्री/स्नातकोत्तर पाठ्यक्रम (प्रवेश क्षमता सहित), पाठ्यक्रम संरचना व अन्य गतिविधियां दिखेंगी</span><span lang-block="en">👆 Tap any row to see cutoff trends, UG/PG courses with intake, curriculum style, and other activities</span></p>
+  <div class="notice" style="margin-top:0;"><span>📈</span><span>
+    <span lang-block="mr">हा ३ वर्षांचा डेटा नमुनादाखल (सिम्युलेटेड) ट्रेंड आहे, वास्तविक ऐतिहासिक अधिकृत आकडेवारी नाही — तो CAP कट-ऑफ अहवाल किंवा महाविद्यालयाच्या वेबसाइटवरून पडताळून घ्या.</span>
+    <span lang-block="hi">यह 3 वर्षों का डेटा नमूना (सिम्युलेटेड) ट्रेंड है, वास्तविक ऐतिहासिक आधिकारिक आंकड़े नहीं — इसे CAP कट-ऑफ रिपोर्ट या कॉलेज की वेबसाइट से सत्यापित करें।</span>
+    <span lang-block="en">This 3-year data is a sample (simulated) trend, not verified historical official figures — cross-check with CAP cutoff reports or the college website.</span>
+  </span></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>College</th><th>Type</th><th>University Affiliation</th><th>Faculty</th>
+          <th>Cutoff (Open) — tap for all categories</th><th>Fees / yr (₹)</th>
+          <th>Hostel</th><th>Avg. Placement (₹)</th>
+        </tr>
+      </thead>
+      <tbody id="collegeRows"></tbody>
+    </table>
+  </div>
+
+  <div class="notice"><span>⚠️</span><span lang-block="en">Figures shown are indicative samples for illustration, not official cutoffs.</span><span lang-block="mr">दाखवलेले आकडे केवळ उदाहरणादाखल आहेत, अधिकृत कट-ऑफ नाहीत.</span><span lang-block="hi">दिखाए गए आंकड़े केवल उदाहरण हेतु हैं, आधिकारिक कट-ऑफ नहीं।</span></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">प्रवर्गनिहाय आरक्षण (महाराष्ट्र - सर्वसाधारण रचना)</span><span lang-block="hi">श्रेणीवार आरक्षण (महाराष्ट्र - सामान्य संरचना)</span><span lang-block="en">Category-wise Reservation (Maharashtra — typical structure)</span></h2>
+    <p class="sub"><span lang-block="en">Actual seat matrix varies by college/course — refer to CAP round brochure.</span><span lang-block="mr">प्रत्यक्ष जागा रचना महाविद्यालय/अभ्यासक्रमानुसार बदलते — CAP फेरी माहितीपुस्तिका पहा.</span><span lang-block="hi">वास्तविक सीट संरचना कॉलेज/कोर्स अनुसार बदलती है — CAP राउंड ब्रोशर देखें।</span></p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="res-tbl">
+      <thead><tr><th>Category</th><th>Reservation %</th></tr></thead>
+      <tbody>
+        <tr><td>OPEN (General)</td><td>~50%</td></tr>
+        <tr><td>OBC</td><td>~19%</td></tr>
+        <tr><td>SC</td><td>~13%</td></tr>
+        <tr><td>ST</td><td>~7%</td></tr>
+        <tr><td>VJ / NT-B / NT-C / NT-D</td><td>~3% each</td></tr>
+        <tr><td>SBC</td><td>~2%</td></tr>
+        <tr><td>EWS</td><td>~10% (over &amp; above)</td></tr>
+        <tr><td>PWD / Defence / Ladies (horizontal)</td><td>as per GR, cuts across categories</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">फी संरचना — प्रकारानुसार अंदाजे तुलना</span><span lang-block="hi">फीस संरचना — प्रकार अनुसार अनुमानित तुलना</span><span lang-block="en">Fee Structure — Indicative Comparison by College Type</span></h2>
+    <p class="sub"><span lang-block="mr">वार्षिक शिक्षण शुल्काव्यतिरिक्त या इतर खर्चांचाही विचार करा</span><span lang-block="hi">वार्षिक शिक्षण शुल्क के अलावा इन अन्य खर्चों पर भी विचार करें</span><span lang-block="en">Beyond annual tuition, budget for these additional costs too</span></p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span lang-block="mr">महाविद्यालय प्रकार</span><span lang-block="hi">कॉलेज प्रकार</span><span lang-block="en">College Type</span></th>
+          <th><span lang-block="mr">वार्षिक शिक्षण शुल्क</span><span lang-block="hi">वार्षिक शिक्षण शुल्क</span><span lang-block="en">Annual Tuition</span></th>
+          <th><span lang-block="mr">वसतिगृह + भोजन</span><span lang-block="hi">छात्रावास + भोजन</span><span lang-block="en">Hostel + Mess</span></th>
+          <th><span lang-block="mr">विकास/प्रयोगशाळा शुल्क</span><span lang-block="hi">विकास/प्रयोगशाला शुल्क</span><span lang-block="en">Development/Lab Fee</span></th>
+          <th><span lang-block="mr">अनामत रक्कम (परत मिळणारी)</span><span lang-block="hi">जमानत राशि (वापसी योग्य)</span><span lang-block="en">Caution Deposit (refundable)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pill gov">Government</span></td><td class="mono">₹20,000 – ₹1.2L</td><td class="mono">₹25,000 – ₹40,000</td><td class="mono">₹3,000 – ₹8,000</td><td class="mono">₹2,000 – ₹5,000</td></tr>
+        <tr><td><span class="pill auto">Autonomous</span></td><td class="mono">₹60,000 – ₹1.5L</td><td class="mono">₹35,000 – ₹55,000</td><td class="mono">₹5,000 – ₹12,000</td><td class="mono">₹3,000 – ₹8,000</td></tr>
+        <tr><td><span class="pill agri">Agriculture (State Agri Univ.)</span></td><td class="mono">₹15,000 – ₹70,000</td><td class="mono">₹20,000 – ₹35,000</td><td class="mono">₹2,000 – ₹6,000</td><td class="mono">₹2,000 – ₹5,000</td></tr>
+        <tr><td><span class="pill pvt">Private / Deemed</span></td><td class="mono">₹1.5L – ₹5L+</td><td class="mono">₹60,000 – ₹1.2L</td><td class="mono">₹10,000 – ₹30,000</td><td class="mono">₹5,000 – ₹20,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notice"><span>💡</span><span>
+    <span lang-block="mr">EBC/SC/ST/OBC विद्यार्थ्यांना शासकीय व स्वायत्त महाविद्यालयांत शिष्यवृत्ती/फी सवलतीद्वारे मोठी सूट मिळू शकते — "शिष्यवृत्ती" विभाग पहा. आकडे नमुनादाखल असून प्रत्यक्ष शुल्क अभ्यासक्रम व महाविद्यालयानुसार वेगळे असते.</span>
+    <span lang-block="hi">EBC/SC/ST/OBC छात्रों को सरकारी व स्वायत्त कॉलेजों में छात्रवृत्ति/फीस छूट से बड़ी राहत मिल सकती है — "छात्रवृत्ति" अनुभाग देखें। आंकड़े नमूना मात्र हैं, वास्तविक शुल्क कोर्स व कॉलेज अनुसार भिन्न होता है।</span>
+    <span lang-block="en">EBC/SC/ST/OBC students can get major relief via scholarships/fee-waivers at government & autonomous colleges — see the Scholarships section. Figures are indicative; actual fees vary by course and college.</span>
+  </span></div>
+
+</section>
+
+<!-- ================= COLLEGE TYPES ================= -->
+<section class="view" id="view-collegetypes">
+  <div class="block-title">
+    <h2><span lang-block="mr">महाविद्यालयांचे प्रकार समजून घ्या</span><span lang-block="hi">कॉलेजों के प्रकार समझें</span><span lang-block="en">Understanding College Types</span></h2>
+    <p class="sub"><span lang-block="mr">सरकारी, स्वायत्त, डीम्ड व खाजगी — प्रवेश घेण्यापूर्वी हा फरक समजून घेणे महत्त्वाचे</span><span lang-block="hi">सरकारी, स्वायत्त, डीम्ड व निजी — प्रवेश लेने से पहले यह अंतर समझना ज़रूरी है</span><span lang-block="en">Government, Autonomous, Deemed & Private — understand this before you take admission</span></p>
+  </div>
+
+  <!-- ===== GOVT vs PRIVATE reputed engineering colleges comparison ===== -->
+  <div class="block-title">
+    <h2><span lang-block="mr">सरकारी वि. खाजगी — नामांकित अभियांत्रिकी महाविद्यालये तुलना (महाराष्ट्र)</span><span lang-block="hi">सरकारी बनाम निजी — प्रतिष्ठित इंजीनियरिंग कॉलेज तुलना (महाराष्ट्र)</span><span lang-block="en">Government vs Private — Reputed Engineering Colleges Compared (Maharashtra)</span></h2>
+    <p class="sub"><span lang-block="mr">CS/IT शाखेसाठी नमुना तुलना — प्रत्यक्ष आकडे दरवर्षी बदलतात</span><span lang-block="hi">CS/IT शाखा हेतु नमूना तुलना — वास्तविक आंकड़े हर साल बदलते हैं</span><span lang-block="en">Sample comparison for CS/IT branch — actual figures change every year</span></p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">महाविद्यालय</span><span lang-block="hi">कॉलेज</span><span lang-block="en">College</span></th>
+        <th>Type</th>
+        <th><span lang-block="mr">CS कट-ऑफ (Open)</span><span lang-block="hi">CS कट-ऑफ (Open)</span><span lang-block="en">CS Cutoff (Open)</span></th>
+        <th><span lang-block="mr">वार्षिक फी</span><span lang-block="hi">वार्षिक फीस</span><span lang-block="en">Annual Fee</span></th>
+        <th><span lang-block="mr">सरासरी प्लेसमेंट</span><span lang-block="hi">औसत प्लेसमेंट</span><span lang-block="en">Avg. Placement</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b>COEP Technological University, Pune</b></td><td><span class="pill gov">Government</span></td><td class="mono">99.5 %ile</td><td class="mono">₹1.1L</td><td class="mono">₹9-12L</td></tr>
+        <tr><td><b>VJTI, Mumbai</b></td><td><span class="pill gov">Government</span></td><td class="mono">99.3 %ile</td><td class="mono">₹1.2L</td><td class="mono">₹10-14L</td></tr>
+        <tr><td><b>PICT, Pune</b></td><td><span class="pill auto">Autonomous</span></td><td class="mono">98.5 %ile</td><td class="mono">₹1.3L</td><td class="mono">₹8-11L</td></tr>
+        <tr><td><b>Symbiosis Institute of Technology, Pune</b></td><td><span class="pill pvt">Private (Deemed)</span></td><td class="mono">SET-based, no CET percentile</td><td class="mono">₹3.5L</td><td class="mono">₹6-9L</td></tr>
+        <tr><td><b>MIT World Peace University, Pune</b></td><td><span class="pill pvt">Private (Deemed)</span></td><td class="mono">Institute CET-based</td><td class="mono">₹2.8L</td><td class="mono">₹5-8L</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notice"><span>📊</span><span>
+    <span lang-block="mr">सर्वसाधारण कल: सरकारी/स्वायत्त महाविद्यालयांत कट-ऑफ जास्त कठीण पण फी खूप कमी असते; खाजगी/डीम्ड महाविद्यालयांत स्वतःची प्रवेश परीक्षा असते, फी जास्त असते, पण जागा अधिक उपलब्ध असतात.</span>
+    <span lang-block="hi">सामान्य रुझान: सरकारी/स्वायत्त कॉलेजों में कट-ऑफ कठिन पर फीस बहुत कम होती है; निजी/डीम्ड कॉलेजों की अपनी प्रवेश परीक्षा होती है, फीस अधिक होती है, पर सीटें अधिक उपलब्ध होती हैं।</span>
+    <span lang-block="en">General trend: Government/autonomous colleges have tougher cutoffs but far lower fees; private/deemed colleges run their own entrance tests, charge higher fees, but offer more seat availability.</span>
+  </span></div>
+
+  <!-- ===== College type comparison: Govt vs Autonomous vs Deemed vs Private ===== -->
+  <div class="block-title">
+    <h2><span lang-block="mr">सरकारी, स्वायत्त, डीम्ड व खाजगी महाविद्यालयांतील फरक</span><span lang-block="hi">सरकारी, स्वायत्त, डीम्ड व निजी कॉलेजों में अंतर</span><span lang-block="en">Government vs Autonomous vs Deemed vs Private — What's the Difference?</span></h2>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th></th>
+        <th><span lang-block="mr">सरकारी</span><span lang-block="hi">सरकारी</span><span lang-block="en">Government</span></th>
+        <th><span lang-block="mr">स्वायत्त (Autonomous)</span><span lang-block="hi">स्वायत्त (Autonomous)</span><span lang-block="en">Autonomous</span></th>
+        <th><span lang-block="mr">डीम्ड विद्यापीठ (Deemed)</span><span lang-block="hi">डीम्ड विश्वविद्यालय (Deemed)</span><span lang-block="en">Deemed University</span></th>
+        <th><span lang-block="mr">खाजगी संलग्न (Private-Affiliated)</span><span lang-block="hi">निजी संबद्ध (Private-Affiliated)</span><span lang-block="en">Private (Affiliated)</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b><span lang-block="mr">पदवी कोण देते</span><span lang-block="hi">डिग्री कौन देता है</span><span lang-block="en">Who awards the degree</span></b></td>
+          <td>State/Central University</td><td>Parent University (own syllabus)</td><td>College itself (UGC power)</td><td>Affiliating University</td></tr>
+        <tr><td><b><span lang-block="mr">अभ्यासक्रम ठरवते कोण</span><span lang-block="hi">पाठ्यक्रम कौन तय करता है</span><span lang-block="en">Who sets curriculum</span></b></td>
+          <td>University</td><td>College (UGC-approved freedom)</td><td>Institution itself</td><td>Affiliating University</td></tr>
+        <tr><td><b><span lang-block="mr">फी नियंत्रण</span><span lang-block="hi">फीस नियंत्रण</span><span lang-block="en">Fee regulation</span></b></td>
+          <td>State Fee Regulating Authority (strict)</td><td>State FRA (moderate)</td><td>Institution decides (UGC oversight only)</td><td>State FRA</td></tr>
+        <tr><td><b><span lang-block="mr">प्रवेश मार्ग</span><span lang-block="hi">प्रवेश मार्ग</span><span lang-block="en">Admission route</span></b></td>
+          <td>CET/JEE/NEET via CAP</td><td>CET/JEE/NEET via CAP</td><td>Own entrance test (e.g. SET, MET) — CET not mandatory</td><td>CET/JEE via CAP (state quota)</td></tr>
+        <tr><td><b><span lang-block="mr">आरक्षण लागू?</span><span lang-block="hi">आरक्षण लागू?</span><span lang-block="en">Reservation applicable?</span></b></td>
+          <td>Yes, full state matrix</td><td>Yes, full state matrix</td><td>Institution's own policy — govt reservation not mandatory</td><td>Yes, full state matrix</td></tr>
+        <tr><td><b><span lang-block="mr">उदाहरण</span><span lang-block="hi">उदाहरण</span><span lang-block="en">Examples</span></b></td>
+          <td>COEP, VJTI, Govt Medical Colleges</td><td>PICT, Walchand Sangli, Fergusson</td><td>Symbiosis, MIT-WPU, BITS Pilani, VIT</td><td>Most private engg./B.Ed colleges</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== Deemed universities explainer ===== -->
+  <div class="block-title">
+    <h2><span lang-block="mr">डीम्ड विद्यापीठ म्हणजे काय?</span><span lang-block="hi">डीम्ड विश्वविद्यालय क्या होता है?</span><span lang-block="en">What is a Deemed University?</span></h2>
+    <p class="sub">
+      <span lang-block="mr">UGC कायद्याच्या कलम ३ अंतर्गत केंद्र सरकारने एखाद्या उच्च दर्जाच्या संस्थेला "विद्यापीठासमान" (deemed-to-be-university) दर्जा दिलेला असतो. अशी संस्था स्वतःचा अभ्यासक्रम, प्रवेश प्रक्रिया व परीक्षा ठरवू शकते आणि स्वतःच्या नावाने पदवी देऊ शकते — यासाठी दुसऱ्या विद्यापीठाशी संलग्न राहण्याची गरज नसते.</span>
+      <span lang-block="hi">UGC अधिनियम की धारा 3 के तहत केंद्र सरकार किसी उच्च-गुणवत्ता वाली संस्था को "विश्वविद्यालय-समान" (deemed-to-be-university) दर्जा देती है। ऐसी संस्था अपना पाठ्यक्रम, प्रवेश प्रक्रिया व परीक्षा स्वयं तय कर सकती है और अपने नाम से डिग्री दे सकती है — इसके लिए किसी अन्य विश्वविद्यालय से संबद्ध होने की जरूरत नहीं होती।</span>
+      <span lang-block="en">Under Section 3 of the UGC Act, the central government grants "deemed-to-be-university" status to a high-quality institution. Such an institution can set its own curriculum, admission process and exams, and award degrees in its own name — it doesn't need to be affiliated to another university.</span>
+    </p>
+  </div>
+  <div class="grid" id="deemedGrid"></div>
+
+</section>
+
+<!-- ================= GRANTED / NON-GRANTED ================= -->
+<section class="view" id="view-granted">
+  <div class="block-title">
+    <h2><span lang-block="mr">अनुदानित (Granted) व विना अनुदानित (Non-Granted) महाविद्यालये — महाराष्ट्र</span><span lang-block="hi">अनुदानित (Granted) व गैर-अनुदानित (Non-Granted) कॉलेज — महाराष्ट्र</span><span lang-block="en">Granted (Aided) & Non-Granted (Unaided) Colleges — Maharashtra</span></h2>
+    <p class="sub"><span lang-block="mr">फरक समजून घ्या, पडताळलेल्या उदाहरणांची यादी पहा व संपूर्ण अधिकृत यादी कुठे मिळते ते जाणून घ्या</span><span lang-block="hi">अंतर समझें, सत्यापित उदाहरणों की सूची देखें और पूरी आधिकारिक सूची कहां मिलती है जानें</span><span lang-block="en">Understand the difference, browse verified examples, and learn where to get the full official lists</span></p>
+  </div>
+  <div class="notice"><span>ℹ️</span><span>
+    <span lang-block="mr">महाराष्ट्रात हजारो महाविद्यालये आहेत — हाताने तयार केलेली कोणतीही एक यादी पूर्ण किंवा ताजी असू शकत नाही. म्हणून येथे फरक, पडताळलेली उदाहरणे व अधिकृत स्रोत दिले आहेत; संपूर्ण यादीसाठी खालील स्रोत वापरा. निधीचा प्रकार (अनुदानित/विना अनुदानित) अभ्यासक्रमानुसार वेगळा असू शकतो.</span><span lang-block="hi">महाराष्ट्र में हज़ारों कॉलेज हैं — हाथ से बनी कोई एक सूची पूरी या ताज़ा नहीं हो सकती। इसलिए यहां अंतर, सत्यापित उदाहरण व आधिकारिक स्रोत दिए हैं; पूरी सूची हेतु नीचे के स्रोत देखें। निधि का प्रकार (अनुदानित/गैर-अनुदानित) पाठ्यक्रम अनुसार अलग हो सकता है।</span><span lang-block="en">Maharashtra has thousands of colleges, so no hand-made list can be complete or current. This tab gives the differences, verified examples and official sources — use those sources for the full list. The funding type (aided / unaided) can differ by course.</span>
+  </span></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">अनुदानित वि. विना अनुदानित — मुख्य फरक</span><span lang-block="hi">अनुदानित बनाम गैर-अनुदानित — मुख्य अंतर</span><span lang-block="en">Granted vs Non-Granted — Key Differences</span></h2>
+    <p class="sub"><span lang-block="mr">अनुदानित = Granted / Aided; विना अनुदानित = Non-Granted / Unaided; कायम विना अनुदानित = Permanent Unaided (मुख्यतः कनिष्ठ महाविद्यालयांत दिसणारा प्रकार).</span><span lang-block="hi">अनुदानित = Granted / Aided; गैर-अनुदानित (विना अनुदानित) = Non-Granted / Unaided; कायम विना अनुदानित = Permanent Unaided (मुख्यतः जूनियर कॉलेजों में दिखने वाला प्रकार)।</span><span lang-block="en">Anudanit = Granted / Aided; Vina-anudanit = Non-Granted / Unaided; Kayam vina-anudanit = Permanent Unaided (a category mostly seen in junior colleges).</span></p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th></th>
+        <th><span lang-block="mr">सरकारी</span><span lang-block="hi">सरकारी</span><span lang-block="en">Government</span></th>
+        <th><span lang-block="mr">अनुदानित (Granted / Aided)</span><span lang-block="hi">अनुदानित (Granted / Aided)</span><span lang-block="en">Granted / Aided</span></th>
+        <th><span lang-block="mr">विना अनुदानित (Non-Granted)</span><span lang-block="hi">गैर-अनुदानित (Non-Granted)</span><span lang-block="en">Non-Granted / Unaided</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b><span lang-block="mr">कर्मचाऱ्यांचे पगार</span><span lang-block="hi">कर्मचारियों का वेतन</span><span lang-block="en">Who pays staff salaries</span></b></td><td>State government</td><td>State grant-in-aid pays approved staff salaries</td><td>Management, from fees and other income</td></tr>
+        <tr><td><b><span lang-block="mr">फी</span><span lang-block="hi">फीस</span><span lang-block="en">Fees</span></b></td><td>Lowest</td><td>Low, close to government — for example BA about ₹6,000–10,000 a year at aided Pune colleges; aided junior colleges about ₹1,500–3,500 a year (listings)</td><td>Higher. For professional courses the Fee Regulating Authority fixes the fee, and it stays the same for that student through the course</td></tr>
+        <tr><td><b><span lang-block="mr">प्रवेश</span><span lang-block="hi">प्रवेश</span><span lang-block="en">Admission</span></b></td><td>Merit / CAP with the state reservation matrix</td><td>Merit / CAP with the reservation matrix; minority aided institutes keep minority seats</td><td>Professional courses: CAP seats plus institute-level, management or minority quota under the 2015 Act and the Admission Regulating Authority. Arts / science / commerce: usually merit</td></tr>
+        <tr><td><b><span lang-block="mr">कट-ऑफ</span><span lang-block="hi">कट-ऑफ</span><span lang-block="en">Cut-offs</span></b></td><td>High in popular courses</td><td>Often very high at popular colleges (for example Fergusson, St. Xavier's)</td><td>Usually lower, with more seats</td></tr>
+        <tr><td><b><span lang-block="mr">उदाहरणे</span><span lang-block="hi">उदाहरण</span><span lang-block="en">Examples</span></b></td><td>COEP, GCoE Karad, Sydenham College</td><td>Fergusson, St. Xavier's, WCE Sangli, SGGSIE&amp;T Nanded</td><td>PICT, VIT Pune, PCCOE, DJSCE, deemed universities</td></tr>
+        <tr><td><b><span lang-block="mr">लक्षात ठेवा</span><span lang-block="hi">ध्यान रखें</span><span lang-block="en">Watch out</span></b></td><td>Seats are limited and competitive</td><td>One college can be partially aided — some divisions aided, others unaided. Check course-wise.</td><td>Confirm the approved fee and the AICTE / UGC / NCTE / BCI approval before paying</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">पडताळलेल्या महाविद्यालयांची यादी (फिल्टरसह)</span><span lang-block="hi">सत्यापित कॉलेजों की सूची (फ़िल्टर सहित)</span><span lang-block="en">Verified College Directory (with filters)</span></h2>
+    <p class="sub"><span lang-block="mr">ही संपूर्ण यादी नाही — अधिकृत सूचींतून पडताळलेली उदाहरणे आहेत. प्रवेशापूर्वी CAP संस्था यादीत निधी प्रकार तपासा.</span><span lang-block="hi">यह पूरी सूची नहीं है — आधिकारिक सूचियों से सत्यापित उदाहरण हैं। प्रवेश से पहले CAP संस्थान सूची में निधि प्रकार जांचें।</span><span lang-block="en">This is not the complete list — these are examples verified against official-style lists. Check the funding type in the CAP institute list before admission.</span></p>
+  </div>
+  <div class="chip-row" id="grantedTypeChips"></div>
+  <div class="chip-row" id="grantedFacultyChips" style="margin-top:8px;"></div>
+  <div class="filters">
+    <input id="grantedSearch" type="text" placeholder="🔍 Search college / city...">
+    <span id="grantedCount" style="align-self:center;font-size:12.5px;"></span>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">महाविद्यालय</span><span lang-block="hi">कॉलेज</span><span lang-block="en">College</span></th>
+        <th><span lang-block="mr">शहर</span><span lang-block="hi">शहर</span><span lang-block="en">City</span></th>
+        <th><span lang-block="mr">निधी प्रकार</span><span lang-block="hi">निधि प्रकार</span><span lang-block="en">Funding Type</span></th>
+        <th><span lang-block="mr">विद्याशाखा</span><span lang-block="hi">विद्याशाखा</span><span lang-block="en">Faculty</span></th>
+        <th><span lang-block="mr">विद्यापीठ / टीप</span><span lang-block="hi">विश्वविद्यालय / नोट</span><span lang-block="en">University / Note</span></th>
+      </tr></thead>
+      <tbody id="grantedRows"></tbody>
+    </table>
+  </div>
+  <div class="notice"><span>ℹ️</span><span>
+    <span lang-block="mr">कॉलेज टॅबमधील “Autonomous” म्हणजे शैक्षणिक स्वायत्तता; निधीचा प्रकार (अनुदानित/विना अनुदानित) येथे दिला आहे. काही संस्था (उदा. VJTI) वेगवेगळ्या यादींत वेगळ्या प्रकारे दाखवल्या जातात — CAP संस्था यादी पहा.</span><span lang-block="hi">कॉलेज टैब में “Autonomous” का अर्थ शैक्षणिक स्वायत्तता है; निधि प्रकार (अनुदानित/गैर-अनुदानित) यहां दिया है। कुछ संस्थान (जैसे VJTI) अलग-अलग सूचियों में अलग दिखाए जाते हैं — CAP संस्थान सूची देखें।</span><span lang-block="en">In the Colleges tab, Autonomous marks academic autonomy; the funding type (aided / unaided) is shown here. Some institutes (for example VJTI) are listed differently in different sources — check the CAP institute list.</span>
+  </span></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">संपूर्ण अधिकृत यादी कुठे मिळेल</span><span lang-block="hi">पूरी आधिकारिक सूची कहां मिलेगी</span><span lang-block="en">Where to Get the Full Official Lists</span></h2>
+    <p class="sub"><span lang-block="mr">👆 कार्डवर टॅप करा</span><span lang-block="hi">👆 कार्ड पर टैप करें</span><span lang-block="en">👆 Tap a card</span></p>
+  </div>
+  <div class="grid" id="grantedSourcesGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">प्रवेशापूर्वी काय तपासावे</span><span lang-block="hi">प्रवेश से पहले क्या जांचें</span><span lang-block="en">What to Check Before Admission</span></h2>
+  </div>
+  <div class="grid" id="grantedTipsGrid"></div>
+</section>
+
+<!-- ================= DISTANCE EDUCATION ================= -->
+<section class="view" id="view-distance">
+  <div class="block-title">
+    <h2><span lang-block="mr">दूरस्थ व मुक्त शिक्षण म्हणजे काय?</span><span lang-block="hi">दूरस्थ व मुक्त शिक्षा क्या है?</span><span lang-block="en">What is Distance & Open Education?</span></h2>
+    <p class="sub">
+      <span lang-block="mr">नियमित वर्गात न जाता, स्वयं-अभ्यास साहित्य, ऑनलाइन व्याख्याने व नियतकालिक परीक्षांद्वारे पदवी/पदविका मिळवण्याची पद्धत. नोकरी करणारे, गृहिणी किंवा जे नियमित महाविद्यालयात जाऊ शकत नाहीत त्यांच्यासाठी उपयुक्त.</span>
+      <span lang-block="hi">नियमित कक्षा में गए बिना, स्व-अध्ययन सामग्री, ऑनलाइन व्याख्यान व समय-समय पर परीक्षाओं के माध्यम से डिग्री/डिप्लोमा प्राप्त करने की पद्धति। नौकरीपेशा, गृहिणी या जो नियमित कॉलेज नहीं जा सकते उनके लिए उपयोगी।</span>
+      <span lang-block="en">A way to earn a degree/diploma through self-study material, online lectures and periodic exams, without attending regular classes. Useful for working professionals, homemakers, or anyone who can't attend a regular college.</span>
+    </p>
+  </div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">प्रमुख मुक्त विद्यापीठे (भारत व महाराष्ट्र)</span><span lang-block="hi">प्रमुख मुक्त विश्वविद्यालय (भारत व महाराष्ट्र)</span><span lang-block="en">Major Open Universities (India & Maharashtra)</span></h2>
+    <p class="sub"><span lang-block="mr">👆 कार्डवर टॅप करा — अभ्यासक्रम, कागदपत्रे व केंद्रांची यादी दिसेल</span><span lang-block="hi">👆 कार्ड पर टैप करें — पाठ्यक्रम, दस्तावेज़ व केंद्रों की सूची दिखेगी</span><span lang-block="en">👆 Tap a card to see courses, documents needed, and centres</span></p>
+  </div>
+  <div class="grid" id="openUniGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">सर्वसाधारण आवश्यक कागदपत्रे</span><span lang-block="hi">सामान्य आवश्यक दस्तावेज़</span><span lang-block="en">Commonly Required Documents</span></h2>
+  </div>
+  <div class="chip-row" id="distanceDocsChips"></div>
+
+  <div class="notice"><span>☎️</span><span>
+    <span lang-block="mr">वर दिलेले संपर्क क्रमांक व पत्ते सार्वजनिकरीत्या उपलब्ध अधिकृत स्रोतांवरून घेतले आहेत (ऑगस्ट २०२६ पर्यंत पडताळलेले), तरीही कॉल करण्यापूर्वी संबंधित विद्यापीठाच्या अधिकृत संकेतस्थळावर खात्री करा — क्रमांक वेळोवेळी बदलू शकतात.</span>
+    <span lang-block="hi">ऊपर दिए गए संपर्क नंबर व पते सार्वजनिक रूप से उपलब्ध आधिकारिक स्रोतों से लिए गए हैं (अगस्त 2026 तक सत्यापित), फिर भी कॉल करने से पहले संबंधित विश्वविद्यालय की आधिकारिक वेबसाइट पर पुष्टि करें — नंबर समय-समय पर बदल सकते हैं।</span>
+    <span lang-block="en">Contact numbers and addresses above are drawn from publicly available official sources (verified as of August 2026), but confirm on the university's official website before calling — numbers can change.</span>
+  </span></div>
+</section>
+
+<!-- ================= SCHOLARSHIPS ================= -->
+<section class="view" id="view-scholarships">
+  <div class="block-title">
+    <h2><span lang-block="mr">शिष्यवृत्ती</span><span lang-block="hi">छात्रवृत्तियां</span><span lang-block="en">Scholarships</span></h2>
+    <p class="sub"><span lang-block="mr">भारत सरकार, राज्य सरकार व आंतरराष्ट्रीय शिष्यवृत्ती — पात्रता व कागदपत्रांसाठी कार्डवर टॅप करा</span><span lang-block="hi">केंद्र सरकार, राज्य सरकार व अंतरराष्ट्रीय छात्रवृत्तियां — पात्रता व दस्तावेज़ों हेतु कार्ड पर टैप करें</span><span lang-block="en">Central, state and international scholarships — tap a card for eligibility & required documents</span></p>
+  </div>
+  <div class="grid" id="scholGrid"></div>
+</section>
+
+<!-- ================= EDUCATION LOAN ================= -->
+<section class="view" id="view-loan">
+  <div class="block-title">
+    <h2><span lang-block="mr">शिक्षण कर्ज (Education Loan) — पात्रता व प्रक्रिया</span><span lang-block="hi">शिक्षा ऋण (Education Loan) — पात्रता व प्रक्रिया</span><span lang-block="en">Education Loan — Requirements & Process</span></h2>
+    <p class="sub"><span lang-block="mr">भारतातील व परदेशी शिक्षणासाठी कर्जाची पात्रता, कागदपत्रे व प्रक्रिया</span><span lang-block="hi">भारत व विदेश शिक्षा हेतु ऋण की पात्रता, दस्तावेज़ व प्रक्रिया</span><span lang-block="en">Eligibility, documents, and process for loans covering study in India & abroad</span></p>
+  </div>
+  <div class="grid" id="loanGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">आवश्यक कागदपत्रांची संपूर्ण यादी</span><span lang-block="hi">आवश्यक दस्तावेज़ों की पूरी सूची</span><span lang-block="en">Complete Documents Checklist</span></h2>
+  </div>
+  <div class="chip-row" id="loanDocsChips"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">कर्ज कोण भरतो व केव्हा भरावे लागते?</span><span lang-block="hi">ऋण कौन चुकाता है व कब चुकाना होता है?</span><span lang-block="en">Who Pays the Loan & When Does Repayment Start?</span></h2>
+  </div>
+  <div class="grid" id="repaymentGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">व्याजदराचा तपशील</span><span lang-block="hi">ब्याज दर का विवरण</span><span lang-block="en">Interest Rate Details</span></h2>
+  </div>
+  <div class="grid" id="interestGrid"></div>
+  <div class="notice"><span>ℹ️</span><span>
+    <span lang-block="mr">वरील दर व अटी अंदाजे व सूचक आहेत — बँक, अभ्यासक्रम, संस्थेचा दर्जा व RBI च्या धोरणानुसार त्या बदलतात. ही सामान्य माहिती आहे, आर्थिक सल्ला नाही. अर्ज करण्यापूर्वी संबंधित बँक/NBFC कडून सध्याचा दर व अटी लेखी (Sanction Letter) घ्या.</span>
+    <span lang-block="hi">ऊपर की दरें व शर्तें अनुमानित व सांकेतिक हैं — बैंक, पाठ्यक्रम, संस्थान की रैंक व RBI की नीति के अनुसार बदलती हैं। यह सामान्य जानकारी है, वित्तीय सलाह नहीं। आवेदन से पहले संबंधित बैंक/NBFC से वर्तमान दर व शर्तें लिखित (Sanction Letter) में लें।</span>
+    <span lang-block="en">The rates and terms above are indicative and change with the bank, course, institute ranking and RBI policy. This is general information, not financial advice. Get the current rate and terms in writing (Sanction Letter) from the bank/NBFC before applying.</span>
+  </span></div>
+
+
+  <div class="block-title">
+    <h2><span lang-block="mr">विद्यार्थ्याला किती कर्ज मिळू शकते?</span><span lang-block="hi">छात्र को कितना ऋण मिल सकता है?</span><span lang-block="en">How Much Loan Can a Student Get?</span></h2>
+    <p class="sub"><span lang-block="mr">अभ्यासक्रम व ठिकाणानुसार अंदाजे रक्कम — अंतिम रक्कम महाविद्यालयाची फी, सह-अर्जदाराचे उत्पन्न व तारण यावर अवलंबून</span><span lang-block="hi">पाठ्यक्रम व स्थान अनुसार अनुमानित राशि — अंतिम राशि कॉलेज फीस, सह-आवेदक की आय व जमानत पर निर्भर</span><span lang-block="en">Indicative amount by course & destination — final amount depends on college fees, co-applicant income & collateral</span></p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">अभ्यासक्रम / ठिकाण</span><span lang-block="hi">पाठ्यक्रम / स्थान</span><span lang-block="en">Course / Destination</span></th>
+        <th><span lang-block="mr">अंदाजे कर्ज रक्कम</span><span lang-block="hi">अनुमानित ऋण राशि</span><span lang-block="en">Indicative Loan Amount</span></th>
+        <th><span lang-block="mr">तारणाशिवाय शक्य?</span><span lang-block="hi">बिना जमानत संभव?</span><span lang-block="en">Collateral-free possible?</span></th>
+      </tr></thead>
+      <tbody id="loanAmountRows"></tbody>
+    </table>
+  </div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">शिक्षण कर्जासाठी बँका व वित्तीय कंपन्या (NBFC)</span><span lang-block="hi">शिक्षा ऋण हेतु बैंक व वित्तीय कंपनियां (NBFC)</span><span lang-block="en">Banks & Finance Companies (NBFCs) for Education Loans</span></h2>
+    <p class="sub"><span lang-block="mr">तुलना करा व अनेक ठिकाणी अर्ज करा — अंतिम मंजुरी व्याजदर व तारण अटींवर अवलंबून असते</span><span lang-block="hi">तुलना करें व कई जगह आवेदन करें — अंतिम मंजूरी ब्याज दर व जमानत शर्तों पर निर्भर करती है</span><span lang-block="en">Compare and apply at more than one — final approval depends on interest rate & collateral terms</span></p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">बँक/कंपनी</span><span lang-block="hi">बैंक/कंपनी</span><span lang-block="en">Bank/Company</span></th>
+        <th><span lang-block="mr">प्रकार</span><span lang-block="hi">प्रकार</span><span lang-block="en">Type</span></th>
+        <th><span lang-block="mr">तारण</span><span lang-block="hi">जमानत</span><span lang-block="en">Collateral</span></th>
+        <th><span lang-block="mr">संकेतस्थळ</span><span lang-block="hi">वेबसाइट</span><span lang-block="en">Website</span></th>
+      </tr></thead>
+      <tbody id="financeCoRows"></tbody>
+    </table>
+  </div>
+  <div class="notice"><span>ℹ️</span><span>
+    <span lang-block="mr">वरील यादी सुप्रसिद्ध, नियमन केलेल्या बँका/NBFC कंपन्यांची आहे — तरीही अर्ज करण्यापूर्वी सध्याचे व्याजदर व अटी संबंधित बँकेच्या अधिकृत संकेतस्थळावर पडताळा.</span>
+    <span lang-block="hi">ऊपर दी गई सूची प्रसिद्ध, विनियमित बैंकों/NBFC कंपनियों की है — फिर भी आवेदन से पहले वर्तमान ब्याज दर व शर्तें संबंधित बैंक की आधिकारिक वेबसाइट पर सत्यापित करें।</span>
+    <span lang-block="en">The list above covers well-known, RBI-regulated banks/NBFCs — still verify current interest rates and terms on the respective official website before applying.</span>
+  </span></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">इंटर्नशिप करून कमाई कशी करावी — कर्जाचा बोजा कमी करण्यासाठी</span><span lang-block="hi">इंटर्नशिप करके कमाई कैसे करें — ऋण का बोझ कम करने हेतु</span><span lang-block="en">Earning Through Internships — to Ease the Loan Burden</span></h2>
+    <p class="sub"><span lang-block="mr">शिकत असतानाच कमाई सुरू करण्याचे मार्ग</span><span lang-block="hi">पढ़ाई के दौरान ही कमाई शुरू करने के तरीके</span><span lang-block="en">Ways to start earning while you're still studying</span></p>
+  </div>
+  <div class="grid" id="internEarnGrid"></div>
+
+</section>
+
+<!-- ================= ABROAD ================= -->
+<section class="view" id="view-abroad">
+  <div class="block-title">
+    <h2><span lang-block="mr">परदेशात शिक्षण</span><span lang-block="hi">विदेश में शिक्षा</span><span lang-block="en">Studying Abroad</span></h2>
+    <p class="sub"><span lang-block="mr">वैशिष्ट्ये, आवश्यकता व लोकप्रिय देश</span><span lang-block="hi">विशेषताएं, आवश्यकताएं व लोकप्रिय देश</span><span lang-block="en">Features, requirements &amp; popular destinations</span></p>
+  </div>
+  <div class="grid" id="abroadFeatures"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">आवश्यक परीक्षा</span><span lang-block="hi">आवश्यक परीक्षाएं</span><span lang-block="en">Exams You'll Need</span></h2>
+  </div>
+  <div class="grid" id="abroadExams"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">लोकप्रिय देश</span><span lang-block="hi">लोकप्रिय देश</span><span lang-block="en">Popular Countries</span></h2>
+  </div>
+  <div class="chip-row" id="abroadCountries"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">परदेशी विद्यापीठे व प्रवेश प्रक्रिया</span><span lang-block="hi">विदेशी विश्वविद्यालय व प्रवेश प्रक्रिया</span><span lang-block="en">Foreign Universities & Admission Process</span></h2>
+    <p class="sub"><span lang-block="mr">देशानुसार काही प्रमुख विद्यापीठे व प्रवेशासाठीचे टप्पे</span><span lang-block="hi">देश अनुसार कुछ प्रमुख विश्वविद्यालय व प्रवेश हेतु चरण</span><span lang-block="en">Notable universities by country, and the steps to apply</span></p>
+  </div>
+  <div class="grid" id="foreignUnisGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">कोणती संस्था कोणत्या देशात इंटर्नशिप व वसतिगृह सुविधा देते</span><span lang-block="hi">कौन सी संस्था किस देश में इंटर्नशिप व छात्रावास सुविधा देती है</span><span lang-block="en">Which Institute Offers Internship & Hostel Facility, in Which Country</span></h2>
+    <p class="sub"><span lang-block="mr">👆 कार्डवर टॅप करा — तपशील दिसतील</span><span lang-block="hi">👆 कार्ड पर टैप करें — विवरण दिखेगा</span><span lang-block="en">👆 Tap a card for details</span></p>
+  </div>
+  <div class="grid" id="internHostelGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">व्हिसा प्रक्रिया व प्रकार</span><span lang-block="hi">वीज़ा प्रक्रिया व प्रकार</span><span lang-block="en">Visa Process & Types</span></h2>
+    <p class="sub"><span lang-block="mr">देशानुसार विद्यार्थी व्हिसाचे नाव, प्रक्रिया व अंदाजे शुल्क</span><span lang-block="hi">देश अनुसार छात्र वीज़ा का नाम, प्रक्रिया व अनुमानित शुल्क</span><span lang-block="en">Student visa name, process and indicative fee, by country</span></p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th><span lang-block="mr">देश</span><span lang-block="hi">देश</span><span lang-block="en">Country</span></th>
+        <th><span lang-block="mr">व्हिसाचा प्रकार</span><span lang-block="hi">वीज़ा प्रकार</span><span lang-block="en">Visa Type</span></th>
+        <th><span lang-block="mr">प्रक्रिया</span><span lang-block="hi">प्रक्रिया</span><span lang-block="en">Process</span></th>
+        <th><span lang-block="mr">अंदाजे शुल्क</span><span lang-block="hi">अनुमानित शुल्क</span><span lang-block="en">Indicative Fee</span></th>
+      </tr></thead>
+      <tbody id="visaRows"></tbody>
+    </table>
+  </div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">भाषा प्रवीण्य परीक्षा — कालावधी, शुल्क व शिकवणी केंद्रे</span><span lang-block="hi">भाषा प्रवीणता परीक्षा — अवधि, शुल्क व शिक्षण केंद्र</span><span lang-block="en">Foreign Language Proficiency Exams — Duration, Fees & Teaching Centres</span></h2>
+    <p class="sub"><span lang-block="mr">👆 कार्डवर टॅप करा — शिकवणी केंद्रांचे पत्ते व संपर्क क्रमांक दिसतील</span><span lang-block="hi">👆 कार्ड पर टैप करें — शिक्षण केंद्रों के पते व संपर्क नंबर दिखेंगे</span><span lang-block="en">👆 Tap a card to see teaching-centre addresses and contact numbers</span></p>
+  </div>
+  <div class="grid" id="langExamGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">परदेशी नोकरीसाठी अधिकृत सहाय्य — कोणाशी संपर्क साधावा</span><span lang-block="hi">विदेश नौकरी हेतु आधिकारिक सहायता — किससे संपर्क करें</span><span lang-block="en">Authorised Support for Overseas Jobs — Who to Contact</span></h2>
+  </div>
+  <div class="notice"><span>🛡️</span><span>
+    <span lang-block="mr"><b>महत्त्वाचे:</b> आम्ही कोणत्याही खाजगी "प्लेसमेंट कंपनी"चे नाव अधिकृत म्हणून सुचवत नाही — कारण अशा यादीत चुकीची किंवा जुनी माहिती दिल्यास फसवणुकीचा धोका वाढतो. भारत सरकारकडे नोंदणीकृत भरती एजंटांची पडताळणी करण्याची अधिकृत व सुरक्षित पद्धत खाली दिली आहे.</span>
+    <span lang-block="hi"><b>महत्वपूर्ण:</b> हम किसी भी निजी "प्लेसमेंट कंपनी" को आधिकारिक बताकर सुझाव नहीं देते — क्योंकि ऐसी सूची में गलत या पुरानी जानकारी होने पर धोखाधड़ी का खतरा बढ़ जाता है। भारत सरकार के पास पंजीकृत भर्ती एजेंटों को सत्यापित करने की आधिकारिक व सुरक्षित विधि नीचे दी गई है।</span>
+    <span lang-block="en"><b>Important:</b> We don't name any private "placement company" as authorised — an outdated or wrong listing here could expose you to fraud. Here's the official, safe way to verify a recruiting agent through the Government of India instead.</span>
+  </span></div>
+  <div class="grid" id="overseasJobGrid"></div>
+
+  <div class="block-title">
+    <h2><span lang-block="mr">फसवणूक टाळण्यासाठी धोक्याचे इशारे</span><span lang-block="hi">धोखाधड़ी से बचने के लिए चेतावनी संकेत</span><span lang-block="en">Red Flags to Avoid Job Scams</span></h2>
+  </div>
+  <div class="chip-row" id="scamFlagsChips"></div>
+
+</section>
+
+</main>
+
+<footer>
+  <span lang-block="mr">करिअर होकायंत्र · माहिती सामान्य मार्गदर्शनासाठी · अधिकृत निर्णयासाठी संबंधित संस्थेच्या वेबसाइटला भेट द्या</span>
+  <span lang-block="hi">करियर कम्पास · जानकारी सामान्य मार्गदर्शन हेतु · आधिकारिक निर्णय हेतु संबंधित संस्था की वेबसाइट देखें</span>
+  <span lang-block="en">Career Compass · Information for general guidance only · Check the relevant authority's website for official decisions</span>
+</footer>
+
+<script src="firebase.js?v=mxbhimg8"></script>
+<script src="backend.js?v=mxbhimg8"></script>
+</body>
+</html>
