@@ -1,0 +1,209 @@
+Program	Quota	SeatType	Gender	Opening	Closing
+Architecture (5 Years, B.Arch)	HS	OPEN	GN	153	505
+Architecture (5 Years, B.Arch)	HS	OPEN	F	3	46
+Architecture (5 Years, B.Arch)	HS	EWS	GN	161	308
+Architecture (5 Years, B.Arch)	HS	EWS	F	129	129
+Architecture (5 Years, B.Arch)	HS	OBC-NCL	GN	481	780
+Architecture (5 Years, B.Arch)	HS	OBC-NCL	F	363	454
+Architecture (5 Years, B.Arch)	HS	SC	GN	184	296
+Architecture (5 Years, B.Arch)	HS	SC	F	157	169
+Architecture (5 Years, B.Arch)	HS	ST	GN	236	339
+Architecture (5 Years, B.Arch)	OS	OPEN	GN	571	715
+Architecture (5 Years, B.Arch)	OS	OPEN	F	537	555
+Architecture (5 Years, B.Arch)	OS	OPEN (PwD)	GN	184	184
+Architecture (5 Years, B.Arch)	OS	EWS	GN	274	389
+Architecture (5 Years, B.Arch)	OS	EWS	F	363	363
+Architecture (5 Years, B.Arch)	OS	OBC-NCL	GN	235	417
+Architecture (5 Years, B.Arch)	OS	OBC-NCL	F	313	337
+Architecture (5 Years, B.Arch)	OS	OBC-NCL (PwD)	GN	87	87
+Architecture (5 Years, B.Arch)	OS	SC	GN	85	220
+Architecture (5 Years, B.Arch)	OS	SC	F	112	168
+Architecture (5 Years, B.Arch)	OS	ST	GN	82	100
+Chemical Engineering	HS	OPEN	GN	21607	31613
+Chemical Engineering	HS	OPEN	F	31774	44388
+Chemical Engineering	HS	OPEN (PwD)	GN	476	476
+Chemical Engineering	HS	EWS	GN	4368	4975
+Chemical Engineering	HS	EWS	F	8054	8054
+Chemical Engineering	HS	OBC-NCL	GN	8663	12115
+Chemical Engineering	HS	OBC-NCL	F	14437	16726
+Chemical Engineering	HS	OBC-NCL (PwD)	GN	624	624
+Chemical Engineering	HS	SC	GN	5316	5686
+Chemical Engineering	HS	SC	F	6500	6772
+Chemical Engineering	HS	ST	GN	2140	2970
+Chemical Engineering	HS	ST	F	3876	3876
+Chemical Engineering	OS	OPEN	GN	19438	30416
+Chemical Engineering	OS	OPEN	F	35490	41891
+Chemical Engineering	OS	OPEN (PwD)	GN	1550	1550
+Chemical Engineering	OS	EWS	GN	4188	4387
+Chemical Engineering	OS	EWS	F	7072	7072
+Chemical Engineering	OS	EWS (PwD)	GN	288	288
+Chemical Engineering	OS	OBC-NCL	GN	8595	9723
+Chemical Engineering	OS	OBC-NCL	F	13101	15392
+Chemical Engineering	OS	SC	GN	2986	5648
+Chemical Engineering	OS	SC	F	6483	6483
+Chemical Engineering	OS	SC (PwD)	GN	189	189
+Chemical Engineering	OS	ST	GN	2192	2290
+Chemical Engineering	OS	ST	F	2360	2360
+Civil Engineering	HS	OPEN	GN	23096	40998
+Civil Engineering	HS	OPEN	F	40377	51548
+Civil Engineering	HS	OPEN (PwD)	GN	836	836
+Civil Engineering	HS	EWS	GN	5812	6130
+Civil Engineering	HS	EWS	F	9638	9859
+Civil Engineering	HS	OBC-NCL	GN	12016	14770
+Civil Engineering	HS	OBC-NCL	F	17452	20439
+Civil Engineering	HS	OBC-NCL (PwD)	GN	457	457
+Civil Engineering	HS	SC	GN	5148	6221
+Civil Engineering	HS	SC	F	6351	7569
+Civil Engineering	HS	ST	GN	1551	2279
+Civil Engineering	HS	ST	F	5142	5142
+Civil Engineering	OS	OPEN	GN	31797	36904
+Civil Engineering	OS	OPEN	F	39941	50416
+Civil Engineering	OS	OPEN (PwD)	GN	1172	1172
+Civil Engineering	OS	EWS	GN	5132	5428
+Civil Engineering	OS	EWS	F	7698	7698
+Civil Engineering	OS	EWS (PwD)	GN	259	259
+Civil Engineering	OS	OBC-NCL	GN	10939	11879
+Civil Engineering	OS	OBC-NCL	F	15442	15502
+Civil Engineering	OS	SC	GN	4843	5744
+Civil Engineering	OS	SC	F	7111	7111
+Civil Engineering	OS	ST	GN	798	1415
+Civil Engineering	OS	ST	F	2465	2465
+Computer Science and Engineering	HS	OPEN	GN	4794	7203
+Computer Science and Engineering	HS	OPEN	F	5649	10434
+Computer Science and Engineering	HS	OPEN (PwD)	GN	207	207
+Computer Science and Engineering	HS	EWS	GN	1065	1351
+Computer Science and Engineering	HS	EWS	F	1844	1844
+Computer Science and Engineering	HS	EWS (PwD)	GN	53	53
+Computer Science and Engineering	HS	OBC-NCL	GN	1683	2725
+Computer Science and Engineering	HS	OBC-NCL	F	3656	4202
+Computer Science and Engineering	HS	OBC-NCL (PwD)	GN	83	83
+Computer Science and Engineering	HS	SC	GN	494	1638
+Computer Science and Engineering	HS	SC	F	1967	1967
+Computer Science and Engineering	HS	SC (PwD)	GN	37	37
+Computer Science and Engineering	HS	ST	GN	409	766
+Computer Science and Engineering	HS	ST	F	682	682
+Computer Science and Engineering	OS	OPEN	GN	4442	6359
+Computer Science and Engineering	OS	OPEN	F	6943	11732
+Computer Science and Engineering	OS	OPEN (PwD)	GN	281	281
+Computer Science and Engineering	OS	EWS	GN	757	779
+Computer Science and Engineering	OS	EWS	F	1541	1541
+Computer Science and Engineering	OS	OBC-NCL	GN	1338	2318
+Computer Science and Engineering	OS	OBC-NCL	F	3985	4522
+Computer Science and Engineering	OS	OBC-NCL (PwD)	GN	122	122
+Computer Science and Engineering	OS	SC	GN	1120	1376
+Computer Science and Engineering	OS	SC	F	2351	2650
+Computer Science and Engineering	OS	ST	GN	376	427
+Computer Science and Engineering	OS	ST	F	522	522
+Electrical and Electronics Engineering	HS	OPEN	GN	11505	15641
+Electrical and Electronics Engineering	HS	OPEN	F	18153	21110
+Electrical and Electronics Engineering	HS	OPEN (PwD)	GN	768	768
+Electrical and Electronics Engineering	HS	EWS	GN	2156	2722
+Electrical and Electronics Engineering	HS	EWS	F	3669	3669
+Electrical and Electronics Engineering	HS	OBC-NCL	GN	4751	5871
+Electrical and Electronics Engineering	HS	OBC-NCL	F	9276	12554
+Electrical and Electronics Engineering	HS	OBC-NCL (PwD)	GN	342	342
+Electrical and Electronics Engineering	HS	SC	GN	2670	2995
+Electrical and Electronics Engineering	HS	SC	F	3264	3264
+Electrical and Electronics Engineering	HS	ST	GN	1649	2070
+Electrical and Electronics Engineering	HS	ST	F	4081	4081
+Electrical and Electronics Engineering	OS	OPEN	GN	12310	15125
+Electrical and Electronics Engineering	OS	OPEN	F	19540	22683
+Electrical and Electronics Engineering	OS	OPEN (PwD)	GN	1005	1033
+Electrical and Electronics Engineering	OS	EWS	GN	2138	2317
+Electrical and Electronics Engineering	OS	EWS	F	3238	3238
+Electrical and Electronics Engineering	OS	EWS (PwD)	GN	198	198
+Electrical and Electronics Engineering	OS	OBC-NCL	GN	4125	5454
+Electrical and Electronics Engineering	OS	OBC-NCL	F	8438	9713
+Electrical and Electronics Engineering	OS	OBC-NCL (PwD)	GN	516	516
+Electrical and Electronics Engineering	OS	SC	GN	2611	3249
+Electrical and Electronics Engineering	OS	SC	F	4114	4114
+Electrical and Electronics Engineering	OS	SC (PwD)	GN	138	138
+Electrical and Electronics Engineering	OS	ST	GN	843	1228
+Electrical and Electronics Engineering	OS	ST	F	1147	1147
+Electronics and Communication Engineering	HS	OPEN	GN	8431	11176
+Electronics and Communication Engineering	HS	OPEN	F	13225	16263
+Electronics and Communication Engineering	HS	OPEN (PwD)	GN	333	333
+Electronics and Communication Engineering	HS	EWS	GN	1435	1872
+Electronics and Communication Engineering	HS	EWS	F	3489	3489
+Electronics and Communication Engineering	HS	OBC-NCL	GN	3367	4703
+Electronics and Communication Engineering	HS	OBC-NCL	F	4432	6933
+Electronics and Communication Engineering	HS	OBC-NCL (PwD)	GN	171	171
+Electronics and Communication Engineering	HS	SC	GN	1645	2531
+Electronics and Communication Engineering	HS	SC	F	2001	2972
+Electronics and Communication Engineering	HS	ST	GN	1036	1185
+Electronics and Communication Engineering	HS	ST	F	1655	1655
+Electronics and Communication Engineering	OS	OPEN	GN	8047	10545
+Electronics and Communication Engineering	OS	OPEN	F	14374	16938
+Electronics and Communication Engineering	OS	OPEN (PwD)	GN	413	457
+Electronics and Communication Engineering	OS	EWS	GN	1376	1542
+Electronics and Communication Engineering	OS	EWS	F	2318	2318
+Electronics and Communication Engineering	OS	OBC-NCL	GN	3496	4102
+Electronics and Communication Engineering	OS	OBC-NCL	F	6806	7063
+Electronics and Communication Engineering	OS	OBC-NCL (PwD)	GN	200	200
+Electronics and Communication Engineering	OS	SC	GN	1727	2333
+Electronics and Communication Engineering	OS	SC	F	3366	3567
+Electronics and Communication Engineering	OS	ST	GN	652	851
+Electronics and Communication Engineering	OS	ST	F	943	943
+Mechanical Engineering	HS	OPEN	GN	14803	21761
+Mechanical Engineering	HS	OPEN	F	24398	38285
+Mechanical Engineering	HS	OPEN (PwD)	GN	864	864
+Mechanical Engineering	HS	EWS	GN	3424	3625
+Mechanical Engineering	HS	EWS	F	6259	6259
+Mechanical Engineering	HS	OBC-NCL	GN	6582	8209
+Mechanical Engineering	HS	OBC-NCL	F	12007	15200
+Mechanical Engineering	HS	OBC-NCL (PwD)	GN	567	567
+Mechanical Engineering	HS	SC	GN	3347	4272
+Mechanical Engineering	HS	SC	F	4516	6045
+Mechanical Engineering	HS	ST	GN	2098	2450
+Mechanical Engineering	HS	ST	F	4523	4523
+Mechanical Engineering	OS	OPEN	GN	16270	21612
+Mechanical Engineering	OS	OPEN	F	33595	37866
+Mechanical Engineering	OS	OPEN (PwD)	GN	978	978
+Mechanical Engineering	OS	EWS	GN	3343	3460
+Mechanical Engineering	OS	EWS	F	6082	6082
+Mechanical Engineering	OS	OBC-NCL	GN	6885	7554
+Mechanical Engineering	OS	OBC-NCL	F	12954	14118
+Mechanical Engineering	OS	OBC-NCL (PwD)	GN	487	487
+Mechanical Engineering	OS	SC	GN	3521	4321
+Mechanical Engineering	OS	SC	F	6914	7058
+Mechanical Engineering	OS	ST	GN	1339	1525
+Mechanical Engineering	OS	ST	F	2093	2093
+Metallurgical and Materials Engineering	HS	OPEN	GN	28519	44638
+Metallurgical and Materials Engineering	HS	OPEN	F	48321	55035
+Metallurgical and Materials Engineering	HS	OPEN (PwD)	GN	2022	2353
+Metallurgical and Materials Engineering	HS	EWS	GN	6328	6968
+Metallurgical and Materials Engineering	HS	EWS	F	8257	8257
+Metallurgical and Materials Engineering	HS	OBC-NCL	GN	13887	16715
+Metallurgical and Materials Engineering	HS	OBC-NCL	F	20457	21343
+Metallurgical and Materials Engineering	HS	SC	GN	5954	7271
+Metallurgical and Materials Engineering	HS	SC	F	8430	8430
+Metallurgical and Materials Engineering	HS	ST	GN	3111	4068
+Metallurgical and Materials Engineering	HS	ST	F	4820	4820
+Metallurgical and Materials Engineering	OS	OPEN	GN	33441	40413
+Metallurgical and Materials Engineering	OS	OPEN	F	48378	51958
+Metallurgical and Materials Engineering	OS	OPEN (PwD)	GN	1364	1364
+Metallurgical and Materials Engineering	OS	EWS	GN	5783	5955
+Metallurgical and Materials Engineering	OS	EWS	F	8630	8654
+Metallurgical and Materials Engineering	OS	OBC-NCL	GN	12163	14002
+Metallurgical and Materials Engineering	OS	OBC-NCL	F	18446	19620
+Metallurgical and Materials Engineering	OS	OBC-NCL (PwD)	GN	843	843
+Metallurgical and Materials Engineering	OS	SC	GN	6145	7172
+Metallurgical and Materials Engineering	OS	SC	F	9047	9338
+Metallurgical and Materials Engineering	OS	ST	GN	2493	2538
+Metallurgical and Materials Engineering	OS	ST	F	3961	3961
+Mining Engineering	HS	OPEN	GN	34548	49473
+Mining Engineering	HS	OPEN	F	63908	65589
+Mining Engineering	HS	EWS	GN	6986	7125
+Mining Engineering	HS	OBC-NCL	GN	17225	17974
+Mining Engineering	HS	OBC-NCL	F	22222	23498
+Mining Engineering	HS	SC	GN	7453	7989
+Mining Engineering	HS	SC	F	10456	10456
+Mining Engineering	HS	ST	GN	4162	4168
+Mining Engineering	OS	OPEN	GN	41762	45731
+Mining Engineering	OS	OPEN	F	53331	55436
+Mining Engineering	OS	EWS	GN	6468	6596
+Mining Engineering	OS	OBC-NCL	GN	13522	14722
+Mining Engineering	OS	OBC-NCL	F	21804	23350
+Mining Engineering	OS	SC	GN	6941	7337
+Mining Engineering	OS	SC	F	10614	10614
+Mining Engineering	OS	ST	GN	2449	2664

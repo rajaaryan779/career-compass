@@ -90,6 +90,10 @@ js += `
 js += '\n' + fs.readFileSync('tools/stage-chips.js', 'utf8');
 const ver = Date.now().toString(36); // cache-bust: index.html is always revalidated, so new URLs force fresh scripts
 const loader = `<script src="firebase.js?v=${ver}"></script>
+<script src="colleges-india.js?v=${ver}"></script>
+<script src="josaa2025.js?v=${ver}"></script>
+<script src="eligibility.js?v=${ver}"></script>
+<script src="account.js?v=${ver}"></script>
 <script src="backend.js?v=${ver}"></script>`; // no inline scripts: lets the CSP use script-src 'self'
 fs.writeFileSync('www/app.js', js);
 fs.mkdirSync('www', { recursive: true });
@@ -97,6 +101,7 @@ const pwa = '<link rel="manifest" href="manifest.json"><meta name="theme-color" 
 fs.writeFileSync('www/index.html', (head + loader + tail).replace('</head>', pwa + '</head>'));
 
 const esc = s => s.replace(/'/g, "''");
+fs.mkdirSync('supabase', { recursive: true }); // supabase/ is gitignored, so a fresh clone doesn't have it
 fs.writeFileSync('supabase/seed.sql',
   Object.entries(data).map(([k, v]) =>
     `insert into content(key,data) values ('${k}', '${esc(JSON.stringify(v))}'::jsonb) on conflict (key) do update set data=excluded.data, updated_at=now();`).join('\n'));
