@@ -4,3 +4,4 @@ android/
 supabase/
 capacitor.config.json
 tools/*.bak.html
+www/.netlify/
