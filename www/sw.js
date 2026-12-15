@@ -1,7 +1,7 @@
 // App shell cached for offline use. Only this site's own files and Google Fonts are cached:
 // Firestore, sign-in and other API calls always go to the network (backend.js keeps its own content cache).
-const V = 'cc-v8';
-const SHELL = ['./', 'index.html', 'app.js', 'backend.js', 'account.js', 'eligibility.js', 'firebase.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+const V = 'cc-v9';
+const SHELL = ['./', 'index.html', 'app.js', 'backend.js', 'account.js', 'eligibility.js', 'colleges-india.js', 'firebase.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => clients.claim())));

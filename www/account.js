@@ -161,6 +161,7 @@
     secondary: { mr: '(बातमी स्रोत; अधिकृत सूचनेत खात्री करा)', hi: '(समाचार स्रोत; आधिकारिक सूचना में पुष्टि करें)', en: '(news source; confirm in the official notice)' },
     exam: { mr: 'परीक्षा माहिती पहा', hi: 'परीक्षा जानकारी देखें', en: 'See exam details' },
     colleges: { mr: 'या मार्गासाठी महाविद्यालये', hi: 'इस रास्ते के कॉलेज', en: 'Colleges for this path' },
+    rankNote: { mr: 'NIRF 2025 (शिक्षण मंत्रालय) क्रमवारी यादी; क्रमांक हा प्रवेश कट-ऑफ नाही. तुमच्या राज्यातील संस्था आधी दाखवल्या आहेत.', hi: 'NIRF 2025 (शिक्षा मंत्रालय) रैंकिंग सूची; रैंक प्रवेश कट-ऑफ नहीं है। आपके राज्य के संस्थान पहले दिखाए गए हैं।', en: 'Ranked lists from NIRF 2025 (Ministry of Education); a rank is not an admission cutoff. Institutions in your state are shown first.' },
     noColleges: { mr: 'या मार्गाची महाविद्यालय यादी अजून ॲपमध्ये नाही.', hi: 'इस रास्ते की कॉलेज सूची अभी ऐप में नहीं है।', en: 'The college list for this path isn\'t in the app yet.' },
     disclaimer: { mr: 'हे मार्गदर्शन आहे. अर्ज करण्यापूर्वी अधिकृत माहितीपुस्तिकेत अटी तपासा.', hi: 'यह मार्गदर्शन है। आवेदन से पहले आधिकारिक सूचना पुस्तिका में शर्तें जांचें।', en: 'This is guidance. Check the official information bulletin before you apply.' },
     empty: { mr: 'प्रोफाइल भरल्यावर तुमचे पर्याय येथे दिसतील.', hi: 'प्रोफ़ाइल भरने के बाद आपके विकल्प यहां दिखेंगे।', en: 'Your options show here once you fill in the profile.' },
@@ -262,7 +263,7 @@
           ${x.exams.length ? `<button type="button" class="chip" data-tab="${esc(x.tab)}" style="cursor:pointer">${L(P.exam)}</button>` : ''}
         </div>
         <details style="margin-top:8px"><summary>${L(P.colleges)} (${cols.length})</summary>
-          ${cols.length ? `<ul style="margin:6px 0 0 18px;padding:0;max-height:260px;overflow:auto">${cols.slice(0, 200).map(c => `<li>${esc(c.n)}${c.c ? ', ' + esc(c.c) : ''}${c.t ? ` <span class="pill">${esc(c.t)}</span>` : ''}</li>`).join('')}</ul>` : `<p>${L(P.noColleges)}</p>`}
+          ${cols.length ? `<ul style="margin:6px 0 0 18px;padding:0;max-height:260px;overflow:auto">${cols.slice(0, 200).map(c => `<li>${esc(c.n)}${c.c ? ', ' + esc(c.c) : ''}${c.state && c.state !== 'MH' ? ' (' + esc(c.state) + ')' : ''}${c.t ? ` ${c.url ? `<a class="pill" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc((c.src || '') + ' ' + (c.year || ''))}">${esc(c.t)}</a>` : `<span class="pill">${esc(c.t)}</span>`}` : ''}${c.note ? ` <small>(${esc(c.note)})</small>` : ''}</li>`).join('')}</ul>${cols.some(c => c.rank) ? `<p style="font-size:12px;color:var(--slate);margin:6px 0 0">${L(P.rankNote)}</p>` : ''}` : `<p>${L(P.noColleges)}</p>`}
         </details></div>`;
     }).join('');
     box.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const t = document.querySelector(`.tab-btn[data-view="${b.dataset.tab}"]`); if (t) t.click(); });

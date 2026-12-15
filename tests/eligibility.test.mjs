@@ -126,12 +126,53 @@ test('exam cycle switches in July', () => {
   assert.equal(E.upcomingYear(new Date('2026-07-01T00:00:00Z')), 2027);
 });
 
-test('collegesFor matches faculty and state', () => {
-  const list = [{ n: 'A', f: 'Engineering' }, { n: 'B', f: 'Medical' }, { n: 'C', f: 'Multi-faculty' }, { n: 'D', f: 'Engineering', state: 'KA' }];
+test('collegesFor matches faculty; national paths list every state with the student\'s own first', () => {
+  const list = [{ n: 'A', f: 'Engineering' }, { n: 'B', f: 'Medical' }, { n: 'C', f: 'Multi-faculty' }, { n: 'D', f: 'Engineering', state: 'KA', rank: 3 }, { n: 'E', f: 'Engineering', state: 'KA', rank: 1 }];
   const eng = E.PATHS.find(p => p.id === 'jee-main');
-  assert.deepEqual(E.collegesFor(eng, list, 'MH').map(c => c.n), ['A', 'C']);
-  assert.deepEqual(E.collegesFor(eng, list, 'KA').map(c => c.n), ['D']);
+  assert.deepEqual(E.collegesFor(eng, list, 'MH').map(c => c.n), ['A', 'C', 'E', 'D']);
+  assert.deepEqual(E.collegesFor(eng, list, 'KA').map(c => c.n), ['E', 'D', 'A', 'C']);
   assert.deepEqual(E.collegesFor(E.PATHS.find(p => p.id === 'iti'), list, 'MH'), []);
+});
+
+test('state-only paths keep to that state, NEET includes dental colleges, duplicates drop', () => {
+  const list = [{ n: 'A', f: 'Engineering' }, { n: 'D', f: 'Engineering', state: 'KA' }, { n: 'M', f: 'Medical', state: 'DL' }, { n: 'M', f: 'Dental', state: 'DL' }, { n: 'T', f: 'Dental', state: 'TN' }];
+  assert.deepEqual(E.collegesFor(E.PATHS.find(p => p.id === 'mhtcet-engg'), list, 'MH').map(c => c.n), ['A']);
+  assert.deepEqual(E.collegesFor(E.PATHS.find(p => p.id === 'neet'), list, 'MH').map(c => c.n), ['M', 'T']);
+});
+
+const twelve = { stage: '12', state: 'MH', board: 'state', category: 'open', stream: 'science', subjects: ['physics', 'chemistry', 'maths', 'english'], pct12: 72, pcm: 70 };
+const pathOf = (p, id) => E.evaluate(p).paths.find(x => x.id === id);
+
+test('CLAT uses 45% (40% for SC/ST/PwD) from the consortium page', () => {
+  assert.equal(pathOf({ ...twelve, pct12: 44 }, 'clat').status, 'not_eligible');
+  assert.equal(pathOf({ ...twelve, pct12: 44, category: 'sc' }, 'clat').status, 'eligible');
+  assert.equal(pathOf({ ...twelve, pct12: 46 }, 'clat').status, 'eligible');
+  assert.equal(pathOf({ ...twelve, pct12: undefined }, 'clat').status, 'check');
+});
+
+test('B.Arch needs Physics and Maths plus one more listed subject and 45%', () => {
+  assert.equal(pathOf(twelve, 'barch').status, 'eligible');
+  assert.equal(pathOf({ ...twelve, pct12: 40 }, 'barch').status, 'not_eligible');
+  assert.equal(pathOf({ ...twelve, subjects: ['physics', 'chemistry', 'biology', 'english'] }, 'barch').status, 'not_eligible');
+});
+
+test('B.Pharm needs Physics, Chemistry and Maths or Biology; marks are left to check', () => {
+  assert.equal(pathOf(twelve, 'bpharm').status, 'check');
+  assert.equal(pathOf({ ...twelve, stream: 'commerce', subjects: ['accounts', 'economics', 'english'] }, 'bpharm').status, 'not_eligible');
+});
+
+test('Agriculture uses ICAR 50% (40% for SC/ST/PwD)', () => {
+  assert.equal(pathOf(twelve, 'agri').status, 'eligible');
+  assert.equal(pathOf({ ...twelve, pct12: 45 }, 'agri').status, 'not_eligible');
+  assert.equal(pathOf({ ...twelve, pct12: 45, category: 'st' }, 'agri').status, 'eligible');
+});
+
+test('every path names a dated source', () => {
+  for (const p of E.PATHS) {
+    const s = E.SOURCES[p.source];
+    assert.ok(s, p.id + ' has no source');
+    assert.ok(Number.isInteger(s.year) && s.checked, p.id + ' source has no year or check date');
+  }
 });
 
 test('an empty or stage-less profile gives no paths instead of throwing', () => {

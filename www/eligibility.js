@@ -54,6 +54,11 @@
     mhPoly: { name: 'DTE Maharashtra post-SSC diploma rules, as reported by Careers360 (updated 17 Nov 2026)', url: 'https://dte.maharashtra.gov.in', year: 2026, official: false, checked: '2026-12-15' },
     mhIti: { name: 'DVET Maharashtra ITI admission 2026, as reported by FreeJobAlert (2 Jun 2026)', url: 'https://admission.dvet.gov.in', year: 2026, official: false, checked: '2026-12-15' },
     mhDse: { name: 'Maharashtra Direct Second Year engineering 2026, as reported by Physics Wallah (23 Mar 2026)', url: 'https://cetcell.mahacet.org', year: 2026, official: false, checked: '2026-12-15' },
+    clat: { name: 'Consortium of NLUs, CLAT 2027 UG eligibility', url: 'https://consortiumofnlus.ac.in/clat-2027/ug-eligibility.html', year: 2027, official: true, checked: '2026-12-15' },
+    coa: { name: 'NATA 2026 brochure, quoting Council of Architecture Regulations 2020, Reg. 4(1)', url: 'https://www.nata.in/assets/pdf/nata-brochure-final.pdf', year: 2026, official: true, checked: '2026-12-15' },
+    icarUg: { name: 'ICAR, CUET (ICAR-UG) 2026 Information Bulletin (14 Jan 2026)', url: 'https://www.icar.org.in/sites/default/files/Circulars/CUET%20%28ICAR-UG%29%202026_IB_20260114.pdf', year: 2026, official: true, checked: '2026-12-15' },
+    bpharm: { name: 'B.Pharm after Class 12, as reported by Physics Wallah (4 Apr 2026); the rule itself is PCI B.Pharm Course Regulations 2014, Reg. 4', url: 'https://www.pci.nic.in', year: 2026, official: false, checked: '2026-12-15' },
+    nirf: { name: 'NIRF India Rankings 2025, Ministry of Education (released 4 Sep 2025)', url: 'https://www.nirfindia.org/Rankings/2025/Ranking.html', year: 2025, official: true, checked: '2026-12-15' },
     pass10: { name: 'General rule: passing Class 10 is the entry requirement for Class 11; seats go by each college or state merit list', url: '', year: 2026, official: false, checked: '2026-12-15' },
   };
 
@@ -95,6 +100,16 @@
     degreeAny: { en: 'Most B.A., B.Com and B.Sc. seats take Class 12 pass; the college sets its merit cutoff.', mr: 'बहुतेक B.A., B.Com, B.Sc. साठी बारावी उत्तीर्ण पुरेसे; गुणवत्ता कट-ऑफ महाविद्यालय ठरवते.', hi: 'अधिकांश B.A., B.Com, B.Sc. के लिए 12वीं पास पर्याप्त; मेरिट कट-ऑफ कॉलेज तय करता है।' },
     needPass12: { en: 'Eligible once you pass Class 12.', mr: 'बारावी उत्तीर्ण झाल्यावर पात्र.', hi: '12वीं पास होने पर पात्र।' },
     addDiploma: { en: 'Add your diploma percentage to check this.', mr: 'हे तपासण्यासाठी डिप्लोमाची टक्केवारी भरा.', hi: 'यह जांचने के लिए डिप्लोमा का प्रतिशत भरें।' },
+    clatMarks: { en: 'CLAT asks for at least 45% in Class 12 (40% for SC, ST or PwD); any stream, no upper age limit.', mr: 'CLAT साठी बारावीत किमान 45% (SC, ST, PwD साठी 40%); कोणतीही शाखा, कमाल वयोमर्यादा नाही.', hi: 'CLAT के लिए 12वीं में कम से कम 45% (SC, ST, PwD के लिए 40%); कोई भी स्ट्रीम, अधिकतम आयु सीमा नहीं।' },
+    add12: { en: 'Add your Class 12 percentage to check this.', mr: 'हे तपासण्यासाठी बारावीची टक्केवारी भरा.', hi: 'यह जांचने के लिए 12वीं का प्रतिशत भरें।' },
+    nluOwn: { en: 'Some law universities use their own test (for example AILET for NLU Delhi) or MH-CET Law in Maharashtra.', mr: 'काही विधी विद्यापीठे स्वतःची परीक्षा घेतात (उदा. NLU दिल्लीसाठी AILET) किंवा महाराष्ट्रात MH-CET Law.', hi: 'कुछ विधि विश्वविद्यालय अपनी परीक्षा लेते हैं (जैसे NLU दिल्ली के लिए AILET) या महाराष्ट्र में MH-CET Law।' },
+    pharmSubjects: { en: 'Needs Physics and Chemistry with Maths or Biology; commerce and arts students are not eligible.', mr: 'भौतिकशास्त्र व रसायनशास्त्र सोबत गणित किंवा जीवशास्त्र आवश्यक; वाणिज्य व कला शाखा पात्र नाहीत.', hi: 'भौतिकी और रसायन के साथ गणित या जीवविज्ञान चाहिए; कॉमर्स और आर्ट्स पात्र नहीं।' },
+    pharmMarks: { en: 'Most colleges ask for 45% to 50% in Class 12; in Maharashtra seats go through MHT CET (PCM or PCB group).', mr: 'बहुतेक महाविद्यालये बारावीत 45% ते 50% मागतात; महाराष्ट्रात प्रवेश MHT CET (PCM किंवा PCB गट) मार्फत.', hi: 'अधिकांश कॉलेज 12वीं में 45% से 50% मांगते हैं; महाराष्ट्र में प्रवेश MHT CET (PCM या PCB समूह) से।' },
+    archSubjects: { en: 'Needs Physics and Maths plus one of Chemistry, Biology, Computer Science, IT, a technical vocational subject, Engineering Graphics or Business Studies.', mr: 'भौतिकशास्त्र व गणित सोबत रसायन, जीवशास्त्र, संगणक, IT, तांत्रिक व्यावसायिक विषय, इंजिनिअरिंग ग्राफिक्स किंवा बिझनेस स्टडीज यापैकी एक आवश्यक.', hi: 'भौतिकी और गणित के साथ रसायन, जीवविज्ञान, कंप्यूटर, IT, तकनीकी व्यावसायिक विषय, इंजीनियरिंग ग्राफिक्स या बिज़नेस स्टडीज़ में से एक चाहिए।' },
+    archTest: { en: 'You also need a valid NATA score or JEE Main Paper 2 (B.Arch).', mr: 'NATA किंवा JEE Main पेपर 2 (B.Arch) चा वैध स्कोअरही आवश्यक.', hi: 'NATA या JEE Main पेपर 2 (B.Arch) का वैध स्कोर भी चाहिए।' },
+    agriSubjects: { en: 'Needs at least three of Physics, Chemistry, Maths, Biology and Agriculture; each university sets the exact group.', mr: 'भौतिक, रसायन, गणित, जीवशास्त्र, कृषी यापैकी किमान तीन विषय आवश्यक; नेमका गट विद्यापीठ ठरवते.', hi: 'भौतिकी, रसायन, गणित, जीवविज्ञान, कृषि में से कम से कम तीन विषय चाहिए; सटीक समूह विश्वविद्यालय तय करता है।' },
+    agriAge: { en: 'You must be at least 16 on 31 August of the admission year.', mr: 'प्रवेश वर्षाच्या 31 ऑगस्टला वय किमान 16 असावे.', hi: 'प्रवेश वर्ष की 31 अगस्त को आयु कम से कम 16 होनी चाहिए।' },
+    agriState: { en: 'ICAR fills its all-India quota through CUET UG; state seats go through your state CET (MHT CET PCB in Maharashtra).', mr: 'ICAR अखिल भारतीय कोटा CUET UG द्वारे; राज्य जागा राज्य CET द्वारे (महाराष्ट्रात MHT CET PCB).', hi: 'ICAR अखिल भारतीय कोटा CUET UG से; राज्य सीटें राज्य CET से (महाराष्ट्र में MHT CET PCB)।' },
     notCovered: { en: 'Paths after graduation are not covered yet.', mr: 'पदवीनंतरचे मार्ग अजून समाविष्ट नाहीत.', hi: 'स्नातक के बाद के रास्ते अभी शामिल नहीं हैं।' },
   };
   const SUBJECT_NAMES = {
@@ -195,7 +210,7 @@
         parts.push(check(msg('advRank')));
         return parts;
       } },
-    { id: 'neet', stage: '12', faculty: 'Medical', exams: ['NEET UG'], tab: 'exams', source: 'neet',
+    { id: 'neet', stage: '12', faculty: 'Medical', also: ['Dental'], exams: ['NEET UG'], tab: 'exams', source: 'neet',
       title: { en: 'Medicine (MBBS, BDS, AYUSH) through NEET UG', mr: 'NEET UG द्वारे वैद्यकीय (MBBS, BDS, आयुष)', hi: 'NEET UG से चिकित्सा (MBBS, BDS, आयुष)' },
       check(p, ctx) {
         const parts = [];
@@ -241,6 +256,47 @@
       title: { en: 'B.A., B.Com or B.Sc. by direct admission', mr: 'थेट प्रवेशाने B.A., B.Com किंवा B.Sc.', hi: 'सीधे प्रवेश से B.A., B.Com या B.Sc.' },
       check(p) { return [passed(p, '12') ? ok(msg('degreeAny')) : check(msg('needPass12'))]; } },
 
+    { id: 'clat', stage: '12', faculty: 'Law', exams: ['CLAT'], tab: 'exams', source: 'clat',
+      title: { en: 'Law (5-year integrated LL.B.) through CLAT', mr: 'CLAT द्वारे विधी (5 वर्षांचा एकात्मिक LL.B.)', hi: 'CLAT से विधि (5 वर्षीय एकीकृत LL.B.)' },
+      check(p) {
+        const n = ['sc', 'st'].includes(p.category) || p.pwd ? 40 : 45;
+        return [info(msg('clatMarks')), minPct(p.pct12, n, 'add12'), info(msg('nluOwn'))];
+      } },
+    { id: 'bpharm', stage: '12', faculty: 'Pharmacy', exams: [], tab: 'colleges', source: 'bpharm',
+      title: { en: 'Pharmacy (B.Pharm)', mr: 'औषधनिर्माणशास्त्र (B.Pharm)', hi: 'फार्मेसी (B.Pharm)' },
+      check(p) {
+        const parts = [];
+        if (!p.subjects || !p.subjects.length) parts.push(check(msg('addSubjects')));
+        else if (has(p, 'physics') && has(p, 'chemistry') && (has(p, 'maths') || has(p, 'biology'))) parts.push(ok(msg('pharmSubjects')));
+        else parts.push(no(msg('pharmSubjects')));
+        parts.push(check(msg('pharmMarks')));
+        return parts;
+      } },
+    { id: 'barch', stage: '12', faculty: 'Architecture', exams: ['NATA', 'JEE Main'], tab: 'exams', source: 'coa',
+      title: { en: 'Architecture (B.Arch) through NATA or JEE Main Paper 2', mr: 'NATA किंवा JEE Main पेपर 2 द्वारे वास्तुकला (B.Arch)', hi: 'NATA या JEE Main पेपर 2 से वास्तुकला (B.Arch)' },
+      check(p) {
+        const parts = [];
+        const second = ['chemistry', 'biology', 'computer', 'vocational'];
+        if (!p.subjects || !p.subjects.length) parts.push(check(msg('addSubjects')));
+        else if (has(p, 'physics') && has(p, 'maths') && second.some(s => has(p, s))) parts.push(ok(msg('archSubjects')));
+        else if (has(p, 'physics') && has(p, 'maths')) parts.push(check(msg('archSubjects')));
+        else parts.push(no(msg('archSubjects')));
+        parts.push(minPct(p.pct12, 45, 'add12'));
+        parts.push(info(msg('archTest')));
+        return parts;
+      } },
+    { id: 'agri', stage: '12', faculty: 'Agriculture', exams: ['CUET UG'], tab: 'exams', source: 'icarUg',
+      title: { en: 'Agriculture and allied sciences (B.Sc. Agriculture, Horticulture, Fisheries and more)', mr: 'कृषी व संलग्न विज्ञान (B.Sc. कृषी, उद्यानविद्या, मत्स्य व इतर)', hi: 'कृषि और संबद्ध विज्ञान (B.Sc. कृषि, बागवानी, मत्स्य आदि)' },
+      check(p) {
+        const parts = [];
+        const pool = ['physics', 'chemistry', 'maths', 'biology'];
+        if (!p.subjects || !p.subjects.length) parts.push(check(msg('addSubjects')));
+        else parts.push(pool.filter(s => has(p, s)).length >= 3 ? ok(msg('agriSubjects')) : check(msg('agriSubjects')));
+        parts.push(minPct(p.pct12, ['sc', 'st'].includes(p.category) || p.pwd ? 40 : 50, 'add12'));
+        parts.push(info(msg('agriAge')), info(msg('agriState')));
+        return parts;
+      } },
+
     { id: 'dse', stage: 'diploma', faculty: 'Engineering', exams: [], tab: 'colleges', source: 'mhDse', states: ['MH'],
       title: { en: 'Direct second-year engineering (B.E./B.Tech) after diploma', mr: 'डिप्लोमानंतर थेट द्वितीय वर्ष अभियांत्रिकी (B.E./B.Tech)', hi: 'डिप्लोमा के बाद सीधे द्वितीय वर्ष इंजीनियरिंग (B.E./B.Tech)' },
       check(p) {
@@ -262,16 +318,26 @@
     const order = { eligible: 0, check: 1, not_eligible: 2 };
     const paths = PATHS.filter(x => x.stage === p.stage).map(x => {
       const r = result(x.id, x.check(p, ctx));
-      return { ...r, title: x.title, source: SOURCES[x.source], exams: x.exams, tab: x.tab, faculty: x.faculty, states: x.states || null };
+      return { ...r, title: x.title, source: SOURCES[x.source], exams: x.exams, tab: x.tab, faculty: x.faculty, also: x.also || [], states: x.states || null };
     }).sort((a, b) => order[a.status] - order[b.status]);
     return { paths, note: null, examYear: ctx.examYear };
   }
 
-  /** Colleges from a list ({n, c, t, f, u, state?}) that fit a path. Unknown state means Maharashtra (the app's current list). */
+  /**
+   * Colleges from a list ({n, c, t, f, state?, rank?}) that fit a path. A missing state means Maharashtra (the app's own list).
+   * State-only paths (path.states, e.g. MHT CET) show that state's colleges; national paths show every state, the student's own first.
+   */
   function collegesFor(path, list, state) {
     if (!Array.isArray(list) || !path || !path.faculty) return [];
-    return list.filter(c => (c.f === path.faculty || (c.f === 'Multi-faculty' && path.faculty !== 'Junior College' && path.faculty !== 'ITI' && path.faculty !== 'Polytechnic'))
-      && (!state || (c.state || 'MH') === state));
+    const fac = [path.faculty, ...(path.also || [])];
+    const school = ['Junior College', 'ITI', 'Polytechnic'].includes(path.faculty);
+    const seen = new Set();
+    const st = c => c.state || 'MH';
+    const hits = list.filter(c => fac.includes(c.f) || (c.f === 'Multi-faculty' && !school))
+      .filter(c => !path.states || !state || st(c) === state)
+      .filter(c => { const k = (c.n + '|' + (c.c || '')).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+    return hits.map((c, i) => [c, i]).sort(([a, i], [b, j]) =>
+      ((st(b) === state) - (st(a) === state)) || ((a.rank || 1e9) - (b.rank || 1e9)) || i - j).map(([c]) => c);
   }
 
   const api = { validateProfile, evaluate, collegesFor, upcomingYear, PATHS, SOURCES, STATES, BOARDS, STAGES, STREAMS, SUBJECTS, SUBJECT_NAMES, CATEGORIES };

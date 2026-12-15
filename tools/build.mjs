@@ -90,6 +90,7 @@ js += `
 js += '\n' + fs.readFileSync('tools/stage-chips.js', 'utf8');
 const ver = Date.now().toString(36); // cache-bust: index.html is always revalidated, so new URLs force fresh scripts
 const loader = `<script src="firebase.js?v=${ver}"></script>
+<script src="colleges-india.js?v=${ver}"></script>
 <script src="eligibility.js?v=${ver}"></script>
 <script src="account.js?v=${ver}"></script>
 <script src="backend.js?v=${ver}"></script>`; // no inline scripts: lets the CSP use script-src 'self'
