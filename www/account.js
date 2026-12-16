@@ -210,6 +210,9 @@
     exam: { mr: 'परीक्षा माहिती पहा', hi: 'परीक्षा जानकारी देखें', en: 'See exam details' },
     colleges: { mr: 'या मार्गासाठी महाविद्यालये', hi: 'इस रास्ते के कॉलेज', en: 'Colleges for this path' },
     rankNote: { mr: 'NIRF 2025 (शिक्षण मंत्रालय) क्रमवारी यादी; क्रमांक हा प्रवेश कट-ऑफ नाही. तुमच्या राज्यातील संस्था आधी दाखवल्या आहेत.', hi: 'NIRF 2025 (शिक्षा मंत्रालय) रैंकिंग सूची; रैंक प्रवेश कट-ऑफ नहीं है। आपके राज्य के संस्थान पहले दिखाए गए हैं।', en: 'Ranked lists from NIRF 2025 (Ministry of Education); a rank is not an admission cutoff. Institutions in your state are shown first.' },
+    schoolNote: { mr: 'यादी: {src}, {as} पर्यंत. फी, जागा व प्रवेश तारखा संस्थेकडून किंवा राज्याच्या प्रवेश पोर्टलवरून तपासा.', hi: 'सूची: {src}, {as} तक. फीस, सीटें और प्रवेश तिथियाँ संस्थान या राज्य के प्रवेश पोर्टल से जाँचें।', en: 'List: {src}, as on {as}. Check fees, seats and admission dates with the institute or your state\'s admission portal.' },
+    filter: { mr: 'नाव किंवा जिल्हा शोधा', hi: 'नाम या ज़िला खोजें', en: 'Search name or district' },
+    loading: { mr: 'यादी आणत आहे…', hi: 'सूची ला रहे हैं…', en: 'Loading the list…' },
     noColleges: { mr: 'या मार्गाची महाविद्यालय यादी अजून ॲपमध्ये नाही.', hi: 'इस रास्ते की कॉलेज सूची अभी ऐप में नहीं है।', en: 'The college list for this path isn\'t in the app yet.' },
     disclaimer: { mr: 'हे मार्गदर्शन आहे. अर्ज करण्यापूर्वी अधिकृत माहितीपुस्तिकेत अटी तपासा.', hi: 'यह मार्गदर्शन है। आवेदन से पहले आधिकारिक सूचना पुस्तिका में शर्तें जांचें।', en: 'This is guidance. Check the official information bulletin before you apply.' },
     empty: { mr: 'प्रोफाइल भरल्यावर तुमचे पर्याय येथे दिसतील.', hi: 'प्रोफ़ाइल भरने के बाद आपके विकल्प यहां दिखेंगे।', en: 'Your options show here once you fill in the profile.' },
@@ -299,14 +302,39 @@
     if (Array.isArray(window.CCColleges)) lists.push(...window.CCColleges);
     return lists;
   }
+  // Per-state lists for Class 10 paths (polytechnic, ITI, junior college), loaded only for the student's state.
+  const SCHOOL_FAC = { poly: 'Polytechnic', iti: 'ITI', jc: 'Junior College' };
+  const SCHOOL_TAG = { poly: 'AISHE', iti: 'NCVT MIS', jc: 'UDISE+' };
+  const school = {};
+  function schoolList(st) {
+    if (school[st] !== undefined) return school[st] && school[st].list;
+    school[st] = null;
+    fetch(`dir/school/${encodeURIComponent(st)}.json`).then(r => r.ok ? r.json() : null).then(d => {
+      const list = [], meta = {};
+      if (d) for (const k of Object.keys(SCHOOL_FAC)) {
+        const L2 = d[k]; if (!L2) continue;
+        meta[SCHOOL_FAC[k]] = { src: L2.src, asOn: L2.asOn };
+        for (const r of L2.rows) list.push({ n: r[0], c: r[1], state: st, f: SCHOOL_FAC[k], t: SCHOOL_TAG[k], src: L2.src, url: L2.url, year: L2.asOn, note: r[2] });
+      }
+      school[st] = { list, meta };
+      renderResults();
+    }).catch(() => { delete school[st]; });
+    return undefined;
+  }
   function renderResults() {
     const box = document.getElementById('ccResults'); if (!box) return;
     const { paths } = E.evaluate(profile);
     if (!paths.length) { box.innerHTML = `<p>${L(P.empty)}</p>`; return; }
     const colour = { eligible: '#e8f5e9', check: '#fff8e1', not_eligible: '#fdecea' };
-    const all = collegeList();
+    const st = profile.state || 'MH';
+    const needSchool = paths.some(x => Object.values(SCHOOL_FAC).includes(x.faculty));
+    const extra = needSchool ? schoolList(st) : [];
+    const all = collegeList().concat(extra || []);
+    const meta = (school[st] && school[st].meta) || {};
     box.innerHTML = paths.map(x => {
-      const cols = E.collegesFor(x, all, profile.state || 'MH');
+      const cols = E.collegesFor(x, all, st);
+      const sm = meta[x.faculty];
+      const waiting = needSchool && extra === undefined && Object.values(SCHOOL_FAC).includes(x.faculty) && !cols.length;
       const src = x.source;
       return `<div style="background:${colour[x.status]};border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0">
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h4 style="margin:0">${L(x.title)}</h4><b>${L(P[x.status])}</b></div>
@@ -316,9 +344,13 @@
           ${x.exams.length ? `<button type="button" class="chip" data-tab="${esc(x.tab)}" style="cursor:pointer">${L(P.exam)}</button>` : ''}
         </div>
         <details style="margin-top:8px"><summary>${L(P.colleges)} (${cols.length})</summary>
-          ${cols.length ? `<ul style="margin:6px 0 0 18px;padding:0;max-height:260px;overflow:auto">${cols.slice(0, 200).map(c => `<li>${esc(c.n)}${c.c ? ', ' + esc(c.c) : ''}${c.state && c.state !== 'MH' ? ' (' + esc(c.state) + ')' : ''}${self.CCJosaaHTML ? self.CCJosaaHTML(c.n || c.name) : ''}${c.t ? ` ${c.url ? `<a class="pill" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc((c.src || '') + ' ' + (c.year || ''))}">${esc(c.t)}</a>` : `<span class="pill">${esc(c.t)}</span>`}` : ''}${c.note ? ` <small>(${esc(c.note)})</small>` : ''}</li>`).join('')}</ul>${cols.some(c => c.rank) ? `<p style="font-size:12px;color:var(--slate);margin:6px 0 0">${L(P.rankNote)}</p>` : ''}` : `<p>${L(P.noColleges)}</p>`}
+          ${cols.length ? `${cols.length > 30 ? `<input type="search" class="cc-colfilter" placeholder="${esc((P.filter[lang()] || P.filter.en))}" aria-label="${esc((P.filter[lang()] || P.filter.en))}" style="width:100%;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:8px">` : ''}${sm ? `<p style="font-size:12px;color:var(--slate);margin:6px 0">${L(Object.fromEntries(['mr', 'hi', 'en'].map(l => [l, P.schoolNote[l].replace('{src}', sm.src).replace('{as}', sm.asOn)])))}</p>` : ''}<ul class="cc-collist" style="margin:6px 0 0 18px;padding:0;max-height:260px;overflow:auto">${cols.slice(0, sm ? 3000 : 200).map(c => `<li>${esc(c.n)}${c.c ? ', ' + esc(c.c) : ''}${c.state && c.state !== st ? ' (' + esc(c.state) + ')' : ''}${self.CCJosaaHTML ? self.CCJosaaHTML(c.n || c.name) : ''}${c.t ? ` ${c.url ? `<a class="pill" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc((c.src || '') + ' ' + (c.year || ''))}">${esc(c.t)}</a>` : `<span class="pill">${esc(c.t)}</span>`}` : ''}${c.note ? ` <small>(${esc(c.note)})</small>` : ''}</li>`).join('')}</ul>${cols.some(c => c.rank) ? `<p style="font-size:12px;color:var(--slate);margin:6px 0 0">${L(P.rankNote)}</p>` : ''}` : `<p>${L(waiting ? P.loading : P.noColleges)}</p>`}
         </details></div>`;
     }).join('');
+    box.querySelectorAll('.cc-colfilter').forEach(inp => inp.oninput = () => {
+      const q = inp.value.trim().toLowerCase();
+      inp.parentElement.querySelectorAll('.cc-collist li').forEach(li => { li.hidden = !!q && !li.textContent.toLowerCase().includes(q); });
+    });
     box.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const t = document.querySelector(`.tab-btn[data-view="${b.dataset.tab}"]`); if (t) t.click(); });
   }
 
