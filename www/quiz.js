@@ -320,11 +320,11 @@
   }
 
   function mount() {
-    const view = document.getElementById('view-practice'), chips = document.getElementById('quizExamChips');
+    const view = document.getElementById('view-practice');
     if (!view || host) return;
     host = document.createElement('div'); host.id = 'ccPaperMode'; host.style.margin = '0 0 20px';
-    const title = chips && chips.previousElementSibling && chips.previousElementSibling.classList.contains('block-title') ? chips.previousElementSibling : null;
-    view.insertBefore(host, title || view.firstChild);
+    // Timed papers come first on the practice page, above the official-paper tables.
+    view.insertBefore(host, view.firstChild);
     chooser();
   }
   // Build when a view first opens, so the start-up stays light.
