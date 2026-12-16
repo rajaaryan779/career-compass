@@ -32,6 +32,8 @@ const COLS = {
   'type': 't', 'management': 'm', 'affiliated university name': 'au', 'affiliated university type': 'aut',
   'ministry/body': 'mb', 'administrative ministry': 'mb', 'ministry': 'mb', 'body': 'mb',
 };
+// In the colleges list, "University ..." columns describe the affiliating university, not the college itself.
+const PER_KIND = { colleges: { 'university aishe code': 'auc', 'university name': 'au', 'university type': 'aut' } };
 
 export function readKind(kind) {
   const file = `${DIR}/${kind}.tsv`;
@@ -39,7 +41,7 @@ export function readKind(kind) {
   const meta = JSON.parse(fs.readFileSync(`${DIR}/${kind}.meta.json`, 'utf8'));
   const [head, ...lines] = fs.readFileSync(file, 'utf8').trimEnd().split('\n');
   const keys = head.split('\t').map(h => {
-    const k = COLS[h.trim().toLowerCase()];
+    const h2 = h.trim().toLowerCase(), k = (PER_KIND[kind] || {})[h2] || COLS[h2];
     if (!k) throw new Error(`${kind}: unknown column "${h}"`);
     return k;
   });

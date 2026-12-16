@@ -39,9 +39,9 @@ test('standalone, foreign campus, research and PM Vidyalaxmi lists are complete'
   assert.deepEqual(ix.kinds.r.repeatsDropped, ['R-10064']);
   assert.equal(ix.kinds.pv.total, 1452);
   const sum = k => Object.values(ix.states).reduce((a, s) => a + s[k], 0);
-  for (const k of ['u', 's', 'f', 'r', 'pv']) assert.equal(sum(k), ix.kinds[k].total, k);
+  for (const k of ['u', 'c', 's', 'f', 'r', 'pv']) assert.equal(sum(k), ix.kinds[k].total, k);
   const mh = ix.states.MH;
-  assert.deepEqual([mh.u, mh.s, mh.f, mh.r, mh.pv], [103, 2270, 2, 39, 161]);
+  assert.deepEqual([mh.u, mh.c, mh.s, mh.f, mh.r, mh.pv], [103, 6337, 2270, 2, 39, 161]);
 });
 
 test('every PM Vidyalaxmi entry carries an AISHE university, college or standalone code', () => {
@@ -53,4 +53,23 @@ test('every PM Vidyalaxmi entry carries an AISHE university, college or standalo
 test('research institutes stay out of the college eligibility list', () => {
   const src = fs.readFileSync('www/colleges-india.js', 'utf8') + fs.readFileSync('www/eligibility.js', 'utf8');
   assert.doesNotMatch(src, /dir\/|R-\d{5}/);
+});
+
+test('all 54,609 AISHE colleges are present once each, with their affiliating university', () => {
+  assert.equal(ix.kinds.c.total, 54609);
+  assert.equal(ix.kinds.c.asOn, '2026-12-16');
+  const cols = ix.kinds.c.cols; assert.ok(cols.includes('au') && cols.includes('aut') && cols.includes('t'));
+  const seen = new Set();
+  for (const st of Object.keys(ix.states)) for (const r of JSON.parse(fs.readFileSync(`www/dir/${st}.json`, 'utf8')).c) {
+    assert.match(r[0], /^C-\d+$/); assert.ok(!seen.has(r[0]), r[0]); seen.add(r[0]);
+  }
+  assert.equal(seen.size, 54609);
+});
+
+test('PM Vidyalaxmi college codes point at colleges that are in the directory', () => {
+  const all = new Set();
+  for (const st of Object.keys(ix.states)) { const d = JSON.parse(fs.readFileSync(`www/dir/${st}.json`, 'utf8')); for (const k of ['u', 'c', 's']) for (const r of d[k]) all.add(r[0]); }
+  const missing = [];
+  for (const st of Object.keys(ix.states)) for (const r of JSON.parse(fs.readFileSync(`www/dir/${st}.json`, 'utf8')).pv) if (!all.has(r[0])) missing.push(r[0]);
+  assert.ok(missing.length <= 20, 'missing: ' + missing.length + ' ' + missing.slice(0, 5).join(','));
 });
