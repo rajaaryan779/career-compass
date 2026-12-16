@@ -90,7 +90,7 @@
     box.innerHTML = `<div class="ccf-body">
       <div><h1 class="ccf-h" tabindex="-1">${L(W.loginTitle)}</h1><p class="ccf-sub">${L(W.loginSub)}</p></div>
       <button type="button" class="ccf-google" data-id="google">${GOOGLE_G}<span>${L(W.google)}</span></button>
-      <div class="ccf-or"><span></span>${L(W.or)}<span></span></div>
+      <div class="ccf-or"><i></i>${L(W.or)}<i></i></div>
       <form class="ccf-form" novalidate>
         <label class="ccf-label">${L(W.email)}<input class="ccf-input" name="e" type="email" autocomplete="email" required></label>
         <label class="ccf-label">${L(W.password)}<span class="ccf-pw"><input class="ccf-input" name="p" type="password" autocomplete="current-password" minlength="6" required>

@@ -304,7 +304,20 @@
     else if (next === 'questions') loadProfile(!!fb.auth.currentUser).then(startQuestions);
     else finishToApp();
   }
+  /* remember the language choice between visits (the page itself always started in Marathi) */
+  function applySavedLang() {
+    let l = null; try { l = localStorage.getItem('cc_lang'); } catch (e) {}
+    if (!['mr', 'hi', 'en'].includes(l) || document.body.classList.contains('lang-' + l)) return;
+    document.body.className = 'lang-' + l;
+    document.querySelectorAll('.langbar button').forEach(x => x.classList.toggle('active', x.dataset.lang === l));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.langbar button, .ccf-langs button');
+    if (b && b.dataset.lang) try { localStorage.setItem('cc_lang', b.dataset.lang); } catch (err) {}
+  }, true);
+
   async function begin() {
+    applySavedLang();
     const seenSplash = store.get(K.seen) === '1';
     if (!seenSplash) splash('full', async () => { await ready; go(plan(await state()).next); }); // first visit: show at once, no waiting on sign-in
     const ready = fb.auth.authStateReady ? fb.auth.authStateReady() : Promise.resolve();
