@@ -70,64 +70,112 @@
   };
   const errText = e => L(ERR[e && e.code] || ERR.other);
 
-  /* ---------- login page ---------- */
-  function openLogin(after) {
-    const s = section('login');
+  /* ---------- login and forgot password (shared by the opening flow and the header Login button) ---------- */
+  const W2 = {
+    showPw: { mr: 'पासवर्ड दाखवा', hi: 'पासवर्ड दिखाएं', en: 'Show password' },
+    hidePw: { mr: 'पासवर्ड लपवा', hi: 'पासवर्ड छिपाएं', en: 'Hide password' },
+    localOnly: { mr: 'खात्याशिवाय तुमची उत्तरे फक्त या फोनवर राहतील.', hi: 'बिना खाते के आपके उत्तर सिर्फ़ इस फ़ोन पर रहेंगे।', en: 'Without an account, your answers stay on this phone only.' },
+    fTitle: { mr: 'पासवर्ड बदला', hi: 'पासवर्ड रीसेट करें', en: 'Reset your password' },
+    fSub: { mr: 'ज्या ईमेलने खाते बनवले तो भरा. नवीन पासवर्ड ठेवण्याची लिंक पाठवू.', hi: 'जिस ईमेल से खाता बनाया वह भरें। नया पासवर्ड रखने का लिंक भेजेंगे।', en: 'Type the email you signed up with. We\'ll send a link to set a new password.' },
+    fSend: { mr: 'लिंक पाठवा', hi: 'लिंक भेजें', en: 'Send reset link' },
+    fSent: { mr: 'या ईमेलचे खाते असल्यास, पासवर्ड बदलण्याची लिंक पाठवली आहे. स्पॅम फोल्डरही पहा.', hi: 'अगर इस ईमेल का खाता है, तो पासवर्ड बदलने का लिंक भेजा गया है। स्पैम फ़ोल्डर भी देखें।', en: 'If an account exists for this email, a reset link is on its way. Check spam too.' },
+    fBack: { mr: 'लॉगिनवर परत', hi: 'लॉगिन पर वापस', en: 'Back to log in' },
+  };
+  const GOOGLE_G = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.2a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>';
+  const EYE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+  /** Draws the login form into box. opts: after() once signed in, onSkip(), onForgot(email), flow (true inside the opening flow). */
+  function renderLogin(box, opts = {}) {
     let mode = 'in';
-    s.innerHTML = `<div style="max-width:420px;margin:24px auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:12px">
-      <h2 style="margin:0">${L(W.loginTitle)}</h2>
-      <p class="sub" style="margin:0">${L(W.loginSub)}</p>
-      <button type="button" id="ccGoogle" style="display:flex;gap:10px;align-items:center;justify-content:center;padding:12px;border:1px solid #444;border-radius:10px;background:#fff;font-weight:600;cursor:pointer">
-        <span aria-hidden="true" style="font-weight:800;color:#4285F4">G</span>${L(W.google)}</button>
-      <div style="text-align:center;font-size:13px;color:var(--slate)">${L(W.or)}</div>
-      <form id="ccEmailForm" style="display:grid;gap:10px" novalidate>
-        <label>${L(W.email)}<input name="e" type="email" autocomplete="email" required style="width:100%;padding:10px;box-sizing:border-box"></label>
-        <label>${L(W.password)}<input name="p" type="password" autocomplete="current-password" minlength="6" required style="width:100%;padding:10px;box-sizing:border-box"></label>
-        <div id="ccLoginMsg" role="status" style="font-size:14px;min-height:1em"></div>
-        <button id="ccSubmit" style="padding:12px;background:var(--header-blue);color:#fff;border:0;border-radius:10px;font-weight:600;cursor:pointer">${L(W.login)}</button>
+    box.innerHTML = `<div class="ccf-body">
+      <div><h1 class="ccf-h" tabindex="-1">${L(W.loginTitle)}</h1><p class="ccf-sub">${L(W.loginSub)}</p></div>
+      <button type="button" class="ccf-google" data-id="google">${GOOGLE_G}<span>${L(W.google)}</span></button>
+      <div class="ccf-or"><span></span>${L(W.or)}<span></span></div>
+      <form class="ccf-form" novalidate>
+        <label class="ccf-label">${L(W.email)}<input class="ccf-input" name="e" type="email" autocomplete="email" required></label>
+        <label class="ccf-label">${L(W.password)}<span class="ccf-pw"><input class="ccf-input" name="p" type="password" autocomplete="current-password" minlength="6" required>
+          <button type="button" class="ccf-eye" data-id="eye" aria-pressed="false">${EYE}<span class="ccf-sr">${L(W2.showPw)}</span></button></span></label>
+        <div class="ccf-right"><button type="button" class="ccf-link" data-id="forgot">${L(W.forgot)}</button></div>
+        <div class="ccf-msg" role="status" aria-live="polite"></div>
+        <button class="ccf-primary" data-id="submit">${L(W.login)}</button>
       </form>
-      <button type="button" id="ccMode" style="border:0;background:none;color:var(--header-blue);cursor:pointer">${L(W.noAcc)}</button>
-      <button type="button" id="ccForgot" style="border:0;background:none;color:var(--slate);cursor:pointer">${L(W.forgot)}</button>
-      <button type="button" id="ccSkip" style="border:0;background:none;color:var(--slate);cursor:pointer;text-decoration:underline">${L(W.skip)}</button>
+      <button type="button" class="ccf-link ccf-center" data-id="mode">${L(W.noAcc)}</button>
+      <div class="ccf-grow"></div>
+      <button type="button" class="ccf-quiet" data-id="skip">${L(W.skip)}</button>
+      <p class="ccf-note">${L(W2.localOnly)}</p>
     </div>`;
-    const f = $(s, '#ccEmailForm'), m = $(s, '#ccLoginMsg');
-    const say = (html, bad) => { m.innerHTML = html; m.style.color = bad ? '#b00020' : '#1b5e20'; };
-    const done = () => { (after || defaultAfterLogin)(); };
-    $(s, '#ccGoogle').onclick = async () => {
+    const q = id => $(box, `[data-id="${id}"]`), f = $(box, 'form'), m = $(box, '.ccf-msg');
+    const say = (html, bad) => { m.innerHTML = html; m.classList.toggle('bad', !!bad); };
+    const done = () => (opts.after || defaultAfterLogin)();
+    q('google').onclick = async () => {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
       try { await signInWithPopup(auth, provider); done(); }
       catch (e) {
         // Phones and installed PWAs often block popups: fall back to a full-page redirect.
         if (['auth/popup-blocked', 'auth/operation-not-supported-in-environment', 'auth/web-storage-unsupported'].includes(e.code)) {
-          ss.set('cc_after_login', '1');
+          ss.set('cc_after_login', opts.flow ? 'flow' : '1'); // the opening flow picks up again by itself after the redirect
           try { await signInWithRedirect(auth, provider); } catch (e2) { say(errText(e2), true); }
         } else if (e.code !== 'auth/cancelled-popup-request') say(errText(e), true);
       }
     };
-    $(s, '#ccMode').onclick = () => {
+    q('eye').onclick = () => {
+      const show = f.elements.p.type === 'password';
+      f.elements.p.type = show ? 'text' : 'password';
+      q('eye').setAttribute('aria-pressed', String(show));
+      $(q('eye'), '.ccf-sr').innerHTML = L(show ? W2.hidePw : W2.showPw);
+    };
+    q('mode').onclick = () => {
       mode = mode === 'in' ? 'up' : 'in';
-      $(s, '#ccSubmit').innerHTML = L(mode === 'in' ? W.login : W.create);
-      $(s, '#ccMode').innerHTML = L(mode === 'in' ? W.noAcc : W.haveAcc);
+      q('submit').innerHTML = L(mode === 'in' ? W.login : W.create);
+      q('mode').innerHTML = L(mode === 'in' ? W.noAcc : W.haveAcc);
       f.elements.p.autocomplete = mode === 'in' ? 'current-password' : 'new-password';
       say('');
     };
-    $(s, '#ccForgot').onclick = async () => {
-      if (!f.elements.e.value.trim()) return say(L(W.needEmail), true);
-      try { await sendPasswordResetEmail(auth, f.elements.e.value.trim()); say(L(W.resetSent)); }
-      catch (e) { // never reveal whether an account exists
-        if (e.code === 'auth/user-not-found') say(L(W.resetSent)); else say(errText(e), true);
-      }
-    };
-    $(s, '#ccSkip').onclick = () => showView('home');
+    q('forgot').onclick = () => (opts.onForgot || (em => renderForgot(box, { email: em, onBack: () => renderLogin(box, opts) })))(f.elements.e.value.trim());
+    q('skip').onclick = () => (opts.onSkip || (() => showView('home')))();
     f.onsubmit = async ev => {
       ev.preventDefault();
       const email = f.elements.e.value.trim(), pw = f.elements.p.value;
       if (!email) return say(L(W.needEmail), true);
       if (pw.length < 6) return say(L(ERR['auth/weak-password']), true);
+      q('submit').disabled = true;
       try { await (mode === 'up' ? createUserWithEmailAndPassword : signInWithEmailAndPassword)(auth, email, pw); done(); }
       catch (e) { say(errText(e), true); }
+      finally { q('submit').disabled = false; }
     };
+  }
+
+  /** Forgot password: always the same answer, so nobody can use it to check which emails have accounts. */
+  function renderForgot(box, opts = {}) {
+    box.innerHTML = `<div class="ccf-body">
+      <div class="ccf-badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <div><h1 class="ccf-h" tabindex="-1">${L(W2.fTitle)}</h1><p class="ccf-sub">${L(W2.fSub)}</p></div>
+      <form class="ccf-form" novalidate>
+        <label class="ccf-label">${L(W.email)}<input class="ccf-input" name="e" type="email" autocomplete="email" required value="${esc(opts.email || '')}"></label>
+        <div class="ccf-msg" role="status" aria-live="polite"></div>
+        <button class="ccf-primary">${L(W2.fSend)}</button>
+      </form>
+      <div class="ccf-grow"></div>
+      <button type="button" class="ccf-secondary" data-id="back">${L(W2.fBack)}</button>
+    </div>`;
+    const f = $(box, 'form'), m = $(box, '.ccf-msg');
+    const say = (html, bad) => { m.innerHTML = html; m.classList.toggle('bad', !!bad); };
+    $(box, '[data-id="back"]').onclick = () => (opts.onBack || (() => openLogin()))();
+    f.onsubmit = async ev => {
+      ev.preventDefault();
+      const email = f.elements.e.value.trim();
+      if (!email) return say(L(W.needEmail), true);
+      try { await sendPasswordResetEmail(auth, email); say(L(W2.fSent)); }
+      catch (e) { if (e.code === 'auth/user-not-found') say(L(W2.fSent)); else say(errText(e), true); }
+    };
+  }
+
+  /** The header's Login button: the same form as a page of the site. */
+  function openLogin(after) {
+    const s = section('login');
+    s.innerHTML = '<div class="ccf-pagecard"></div>';
+    renderLogin($(s, '.ccf-pagecard'), { after });
     showView('login');
   }
   function defaultAfterLogin() { E.validateProfile(profile).value.stage ? showView('home') : openProfile(); }
@@ -221,20 +269,25 @@
       category: f.elements.category.value || undefined, pwd: f.elements.pwd.checked, dob: f.elements.dob.value || undefined,
     };
   }
+  /** Checks and stores a profile: in the account when signed in, always on this phone. Returns { ok, errors, where }. */
+  async function saveProfile(p) {
+    const r = E.validateProfile(p);
+    if (!r.ok) return { ok: false, errors: r.errors };
+    profile = r.value;
+    ls.set(LOCAL, JSON.stringify(profile));
+    if (!user) return { ok: true, where: 'local' };
+    try { await setDoc(doc(db, 'users', user.uid, 'profile', 'main'), { ...profile, v: 1, updated: serverTimestamp() }); return { ok: true, where: 'cloud' }; }
+    catch (e) { return { ok: true, where: 'local', error: e }; }
+  }
   async function saveFromForm(f, msgEl) {
-    const r = E.validateProfile(readForm(f));
+    const r = await saveProfile(readForm(f));
     if (!r.ok) {
       msgEl.style.color = '#b00020';
       msgEl.innerHTML = L(P.fix) + ' ' + r.errors.map(k => P[k] ? L(P[k]) : esc(k)).join(', ');
       return;
     }
-    profile = r.value;
-    ls.set(LOCAL, JSON.stringify(profile));
-    msgEl.style.color = '#1b5e20';
-    if (user) {
-      try { await setDoc(doc(db, 'users', user.uid, 'profile', 'main'), { ...profile, v: 1, updated: serverTimestamp() }); msgEl.innerHTML = L(P.savedCloud); }
-      catch (e) { msgEl.style.color = '#b00020'; msgEl.innerHTML = errText(e); }
-    } else msgEl.innerHTML = L(P.savedLocal);
+    msgEl.style.color = r.error ? '#b00020' : '#1b5e20';
+    msgEl.innerHTML = r.error ? errText(r.error) : L(r.where === 'cloud' ? P.savedCloud : P.savedLocal);
     renderResults();
     document.getElementById('ccResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -295,7 +348,10 @@
   function loginLabel() { return L(W.loginBtn); }
 
   addProfileTab();
-  getRedirectResult(auth).then(r => { if (r && ss.get('cc_after_login')) { ss.del('cc_after_login'); defaultAfterLogin(); } })
-    .catch(e => { ss.del('cc_after_login'); openLogin(); const m = document.getElementById('ccLoginMsg'); if (m) { m.innerHTML = errText(e); m.style.color = '#b00020'; } });
-  window.CCAccount = { openLogin, openProfile, setUser, logoutLabel, loginLabel };
+  getRedirectResult(auth).then(r => { const k = ss.get('cc_after_login'); if (r && k) { ss.del('cc_after_login'); if (k !== 'flow') defaultAfterLogin(); } }) // 'flow': the opening flow carries on by itself
+    .catch(e => { ss.del('cc_after_login'); openLogin(); const m = document.querySelector('#view-login .ccf-msg'); if (m) { m.innerHTML = errText(e); m.classList.add('bad'); } });
+  function currentProfile() { return { ...profile }; }
+  function currentUser() { return user; }
+  window.CCAccount = { openLogin, openProfile, setUser, logoutLabel, loginLabel, renderLogin, renderForgot, saveProfile, currentProfile, currentUser,
+    words: { L, esc, lang, W, P, STATE_NAMES, BOARD_NAMES, STREAM_NAMES, CAT_NAMES } };
 })();
