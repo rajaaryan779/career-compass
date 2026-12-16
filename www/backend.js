@@ -106,6 +106,12 @@ async function renderSaved() {
 window.onQuizDone = async (exam, score, total) => {
   if (user) await addDoc(mine('scores'), { exam, score, total, created: serverTimestamp() });
 };
+// Timed practice papers (quiz.js): returns true once the score is in the signed-in student's account.
+window.CCQuizSync = async (exam, score, total) => {
+  if (!user) return false;
+  await addDoc(mine('scores'), { exam, score, total, created: serverTimestamp() });
+  return true;
+};
 async function loadScores() {
   const el = document.getElementById('scoreList');
   if (!user) return (el.textContent = 'Login to track scores.');

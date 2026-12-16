@@ -1,0 +1,13 @@
+{
+ "title": "FHEI Institute",
+ "asOn": "2026-12-16",
+ "rows": 4,
+ "columns": [
+  "AISHE Code",
+  "Name",
+  "State Name",
+  "District Name",
+  "Parent University",
+  "Year of Establishment"
+ ]
+}
