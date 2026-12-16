@@ -22,7 +22,17 @@ for (const f of readdirSync(dir)) {
   };
   for (const k of ['iti', 'jc']) {
     const p = new URL(`../data/school/${k}-${st}.json`, import.meta.url);
-    if (existsSync(p)) lists[k] = JSON.parse(readFileSync(p));
+    if (!existsSync(p)) continue;
+    const L = JSON.parse(readFileSync(p));
+    if (L.cols && L.cols[3] === 'trades') {
+      // store each trade name once per state and refer to it by number, to keep the file small
+      const names = [...new Set(L.rows.flatMap(r => r[3] ? r[3].split('; ') : []))].sort();
+      const ix = new Map(names.map((n, i) => [n, i]));
+      L.tradeNames = names;
+      L.cols = [...L.cols.slice(0, 3), 'trade numbers'];
+      L.rows = L.rows.map(r => [r[0], r[1], r[2], r[3] ? r[3].split('; ').map(t => ix.get(t)) : []]);
+    }
+    lists[k] = L;
   }
   counts[st] = Object.fromEntries(Object.entries(lists).map(([k, v]) => [k, v.rows.length]));
   writeFileSync(new URL(`${st}.json`, out), JSON.stringify({ state: st, ...lists }));
