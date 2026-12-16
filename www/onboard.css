@@ -1,0 +1,127 @@
+/* Career Compass opening flow (splash, login, forgot password, student questions) and the shared login card.
+   Phone: full screen. Laptop and tablet (720px and wider): a centred card, so forms never stretch across a wide screen. */
+html.ccf-open, html.ccf-open body { overflow: hidden; }
+#ccFlow { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: var(--blue-soft, #EAF4FB); color: #1E1E1E; font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif; }
+#ccFlow.ccf-is-splash { background: linear-gradient(160deg, #8E0E44, #6E0A34); color: #FFFFFF; }
+#ccFlow *, .ccf-pagecard * { box-sizing: border-box; }
+.ccf-wrap { min-height: 100%; display: flex; justify-content: center; }
+.ccf-card { width: 100%; max-width: 480px; min-height: 100vh; min-height: 100dvh; background: #FFFFFF; display: flex; flex-direction: column; }
+.ccf-is-splash .ccf-card { background: transparent; max-width: 520px; }
+@media (min-width: 720px) {
+  .ccf-wrap { align-items: center; padding: 40px 20px; }
+  .ccf-card { min-height: 0; border-radius: 20px; box-shadow: 0 16px 48px rgba(16, 42, 67, .16); overflow: hidden; }
+  .ccf-card > .ccf-body { min-height: 560px; }
+  .ccf-is-splash .ccf-card { box-shadow: none; }
+}
+
+/* top bar inside the card */
+.ccf-top { background: #8E0E44; color: #FFFFFF; padding: 12px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 3px solid #C2185B; }
+.ccf-back { width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ccf-back:hover { background: rgba(255, 255, 255, .14); }
+.ccf-mark { width: 34px; height: 34px; border-radius: 9px; background: #FFFFFF; color: #8E0E44; display: flex; align-items: center; justify-content: center; font: 700 14px Poppins, sans-serif; flex-shrink: 0; }
+.ccf-name { font: 600 16px Poppins, 'Noto Sans Devanagari', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ccf-grow { flex-grow: 1; }
+
+/* language pills (splash and top bar) */
+.ccf-langs { display: flex; gap: 4px; background: rgba(255, 255, 255, .16); padding: 3px; border-radius: 10px; flex-shrink: 0; }
+.ccf-langs button { min-height: 32px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: #FFFFFF; font: 500 13px Inter, 'Noto Sans Devanagari', sans-serif; cursor: pointer; }
+.ccf-langs button[aria-pressed="true"] { background: #FFFFFF; color: #8E0E44; font-weight: 600; }
+
+/* steps */
+.ccf-steps { display: flex; gap: 8px; padding: 14px 20px 0; list-style: none; margin: 0; }
+.ccf-steps li { flex: 1; display: flex; flex-direction: column; gap: 6px; font: 500 12px Inter, 'Noto Sans Devanagari', sans-serif; color: #3D3D3D; }
+.ccf-steps li::before { content: ''; height: 4px; border-radius: 2px; background: #D4E6F1; }
+.ccf-steps li.on { color: #8E0E44; font-weight: 600; }
+.ccf-steps li.on::before { background: #8E0E44; }
+
+/* body */
+.ccf-body { padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 14px; flex-grow: 1; }
+.ccf-h { margin: 0; font: 700 24px/1.3 Poppins, 'Noto Sans Devanagari', sans-serif; color: #1E1E1E; outline: none; }
+.ccf-sub { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #3D3D3D; }
+.ccf-count { font: 600 13px Inter, 'Noto Sans Devanagari', sans-serif; color: #8E0E44; }
+.ccf-form { display: flex; flex-direction: column; gap: 12px; }
+.ccf-label { display: flex; flex-direction: column; gap: 6px; font: 600 14px Inter, 'Noto Sans Devanagari', sans-serif; color: #1E1E1E; }
+.ccf-label small { font-weight: 400; color: #3D3D3D; }
+.ccf-input, .ccf-select { width: 100%; min-height: 48px; border-radius: 10px; border: 1.5px solid #C5DCEC; padding: 0 14px; font: 400 16px Inter, 'Noto Sans Devanagari', sans-serif; color: #1E1E1E; background: #FFFFFF; }
+.ccf-input:focus, .ccf-select:focus { outline: 2px solid #1F6FA8; outline-offset: 1px; border-color: #1F6FA8; }
+.ccf-input.ccf-num { max-width: 160px; font-weight: 600; font-size: 18px; }
+.ccf-pw { position: relative; display: flex; }
+.ccf-pw .ccf-input { padding-right: 52px; }
+.ccf-eye { position: absolute; right: 4px; top: 4px; width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #3D3D3D; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ccf-eye[aria-pressed="true"] { color: #1F6FA8; }
+.ccf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ccf-check { display: flex; align-items: center; gap: 10px; font: 500 15px Inter, 'Noto Sans Devanagari', sans-serif; min-height: 40px; cursor: pointer; }
+.ccf-check input { width: 20px; height: 20px; accent-color: #1F6FA8; flex-shrink: 0; }
+.ccf-chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.ccf-chips legend { font: 600 14px Inter, 'Noto Sans Devanagari', sans-serif; margin-bottom: 8px; padding: 0; }
+.ccf-chips label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1.5px solid #D4E6F1; border-radius: 10px; font-size: 14px; cursor: pointer; }
+.ccf-chips label:has(input:checked) { border-color: #1F6FA8; background: #EAF4FB; }
+.ccf-chips input { accent-color: #1F6FA8; }
+
+/* buttons */
+.ccf-primary, .ccf-secondary, .ccf-google, .ccf-light { min-height: 50px; border-radius: 12px; font: 600 16px Inter, 'Noto Sans Devanagari', sans-serif; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; }
+.ccf-primary { border: 0; background: #1F6FA8; color: #FFFFFF; }
+.ccf-primary:hover { background: #185A8A; }
+.ccf-primary:disabled { opacity: .6; cursor: default; }
+.ccf-secondary { border: 1.5px solid #C5DCEC; background: #FFFFFF; color: #1F6FA8; }
+.ccf-google { border: 1.5px solid #C5DCEC; background: #FFFFFF; color: #1E1E1E; }
+.ccf-google:hover, .ccf-secondary:hover { background: #F4F9FD; }
+.ccf-light { border: 0; background: #FFFFFF; color: #8E0E44; }
+.ccf-link { border: 0; background: none; padding: 6px 0; color: #1F6FA8; font: 600 14px Inter, 'Noto Sans Devanagari', sans-serif; cursor: pointer; }
+.ccf-link:hover { text-decoration: underline; }
+.ccf-right { display: flex; justify-content: flex-end; margin-top: -6px; }
+.ccf-center { align-self: center; }
+.ccf-quiet { border: 0; background: none; min-height: 44px; color: #3D3D3D; font: 500 14px Inter, 'Noto Sans Devanagari', sans-serif; cursor: pointer; text-decoration: underline; }
+.ccf-note { margin: -8px 0 0; text-align: center; font-size: 12px; line-height: 1.4; color: #555555; }
+.ccf-or { display: flex; align-items: center; gap: 10px; color: #3D3D3D; font-size: 13px; }
+.ccf-or i { flex: 1; height: 1px; background: #D4E6F1; }
+.ccf-msg { font-size: 14px; line-height: 1.45; color: #1B5E20; min-height: 0; }
+.ccf-msg:not(:empty) { padding: 10px 12px; border-radius: 10px; background: #E8F5E9; }
+.ccf-msg.bad { color: #B00020; }
+.ccf-msg.bad:not(:empty) { background: #FDECEA; }
+.ccf-badge { width: 56px; height: 56px; border-radius: 16px; background: #EAF4FB; color: #1F6FA8; display: flex; align-items: center; justify-content: center; }
+.ccf-row { display: flex; gap: 10px; }
+.ccf-row > :first-child { flex: 1; }
+.ccf-row > :last-child { flex: 2; }
+
+/* one-tap answer cards */
+.ccf-opts { display: flex; flex-direction: column; gap: 10px; }
+.ccf-opt { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid #D4E6F1; background: #FFFFFF; text-align: left; color: #1E1E1E; cursor: pointer; width: 100%; font: inherit; }
+.ccf-opt:hover { border-color: #9CC3DF; }
+.ccf-opt[aria-pressed="true"] { border: 2px solid #1F6FA8; background: #EAF4FB; }
+.ccf-dot { width: 22px; height: 22px; border-radius: 11px; border: 2px solid #8FB0C8; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ccf-opt[aria-pressed="true"] .ccf-dot { border: 0; background: #1F6FA8; }
+.ccf-opt-t { display: block; font: 600 16px Inter, 'Noto Sans Devanagari', sans-serif; }
+.ccf-opt-s { display: block; font: 400 13px Inter, 'Noto Sans Devanagari', sans-serif; color: #3D3D3D; margin-top: 2px; }
+@media (min-width: 720px) { .ccf-opts.ccf-grid { display: grid; grid-template-columns: 1fr 1fr; } }
+
+/* splash */
+.ccf-splash { padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 22px; min-height: 100vh; min-height: 100dvh; }
+@media (min-width: 720px) { .ccf-splash { min-height: 0; padding: 32px; } }
+.ccf-splash .ccf-langs { align-self: flex-end; }
+.ccf-hero { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin-top: 24px; }
+.ccf-logo { width: 88px; height: 88px; border-radius: 22px; background: #FFFFFF; color: #8E0E44; display: flex; align-items: center; justify-content: center; font: 700 36px Poppins, sans-serif; border-bottom: 5px solid #C2185B; }
+.ccf-title { margin: 6px 0 0; font: 700 32px/1.2 Poppins, 'Noto Sans Devanagari', sans-serif; color: #FFFFFF; outline: none; }
+.ccf-tag { margin: 0; font-size: 16px; line-height: 1.5; color: #FCE4EC; max-width: 400px; }
+.ccf-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ccf-facts li { display: flex; gap: 12px; align-items: center; background: rgba(255, 255, 255, .1); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.4; }
+.ccf-facts svg { flex-shrink: 0; }
+.ccf-splash .ccf-quiet { color: #FFFFFF; }
+.ccf-splash.ccf-brief .ccf-actions { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .ccf-hero, .ccf-facts { animation: ccf-in .45s ease-out both; }
+  .ccf-facts { animation-delay: .1s; }
+}
+@keyframes ccf-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* the header Login button's page uses the same form inside a centred card */
+.ccf-pagecard { max-width: 440px; margin: 24px auto; background: #FFFFFF; border: 1px solid var(--line, #D4E6F1); border-radius: var(--radius, 14px); overflow: hidden;
+  font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif; }
+.ccf-pagecard .ccf-body { padding: 22px; }
+.ccf-pagecard .ccf-grow { display: none; }
+
+/* first visit, before the scripts load (see onboard-early.js) */
+html.ccf-pending { background: #8E0E44; }
+html.ccf-pending body > :not(#ccFlow) { visibility: hidden; }
+html.ccf-pending body { background: #8E0E44; }
