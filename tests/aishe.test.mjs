@@ -31,3 +31,26 @@ test('directory script is loaded and cached offline', () => {
   assert.match(fs.readFileSync('www/index.html', 'utf8'), /directory\.js\?v=/);
   assert.match(fs.readFileSync('www/sw.js', 'utf8'), /'directory\.js'/);
 });
+
+test('standalone, foreign campus, research and PM Vidyalaxmi lists are complete', () => {
+  assert.equal(ix.kinds.s.total, 17141);
+  assert.equal(ix.kinds.f.total, 4);
+  assert.equal(ix.kinds.r.total, 296); // 297 rows in the export, one repeated word for word
+  assert.deepEqual(ix.kinds.r.repeatsDropped, ['R-10064']);
+  assert.equal(ix.kinds.pv.total, 1452);
+  const sum = k => Object.values(ix.states).reduce((a, s) => a + s[k], 0);
+  for (const k of ['u', 's', 'f', 'r', 'pv']) assert.equal(sum(k), ix.kinds[k].total, k);
+  const mh = ix.states.MH;
+  assert.deepEqual([mh.u, mh.s, mh.f, mh.r, mh.pv], [103, 2270, 2, 39, 161]);
+});
+
+test('every PM Vidyalaxmi entry carries an AISHE university, college or standalone code', () => {
+  for (const st of Object.keys(ix.states)) {
+    for (const r of JSON.parse(fs.readFileSync(`www/dir/${st}.json`, 'utf8')).pv) assert.match(r[0], /^[UCS]-\d+$/);
+  }
+});
+
+test('research institutes stay out of the college eligibility list', () => {
+  const src = fs.readFileSync('www/colleges-india.js', 'utf8') + fs.readFileSync('www/eligibility.js', 'utf8');
+  assert.doesNotMatch(src, /dir\/|R-\d{5}/);
+});
