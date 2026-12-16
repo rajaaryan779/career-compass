@@ -36,7 +36,7 @@
   /* ---------- words ---------- */
   const W = {
     loginTitle: { mr: 'लॉगिन किंवा नवीन खाते', hi: 'लॉगिन या नया खाता', en: 'Log in or create an account' },
-    loginSub: { mr: 'तुमचे प्रोफाइल, जतन केलेल्या गोष्टी व सराव गुण सर्व फोनवर मिळतील.', hi: 'आपकी प्रोफ़ाइल, सहेजी चीज़ें और अभ्यास अंक हर फ़ोन पर मिलेंगे।', en: 'Your profile, saved items and practice scores follow you to any phone.' },
+    loginSub: { mr: 'तुमचे प्रोफाइल, जतन केलेल्या गोष्टी व सराव गुण फोन व लॅपटॉप, कुठेही मिळतील.', hi: 'आपकी प्रोफ़ाइल, सहेजी चीज़ें और अभ्यास अंक फ़ोन हो या लैपटॉप, हर जगह मिलेंगे।', en: 'Your profile, saved items and practice scores follow you to any phone or laptop.' },
     google: { mr: 'Google ने पुढे जा', hi: 'Google से जारी रखें', en: 'Continue with Google' },
     or: { mr: 'किंवा ईमेलने', hi: 'या ईमेल से', en: 'or with email' },
     email: { mr: 'ईमेल', hi: 'ईमेल', en: 'Email' },
@@ -74,7 +74,7 @@
   const W2 = {
     showPw: { mr: 'पासवर्ड दाखवा', hi: 'पासवर्ड दिखाएं', en: 'Show password' },
     hidePw: { mr: 'पासवर्ड लपवा', hi: 'पासवर्ड छिपाएं', en: 'Hide password' },
-    localOnly: { mr: 'खात्याशिवाय तुमची उत्तरे फक्त या फोनवर राहतील.', hi: 'बिना खाते के आपके उत्तर सिर्फ़ इस फ़ोन पर रहेंगे।', en: 'Without an account, your answers stay on this phone only.' },
+    localOnly: { mr: 'खात्याशिवाय तुमची उत्तरे फक्त या डिव्हाइसवर राहतील.', hi: 'बिना खाते के आपके उत्तर सिर्फ़ इस डिवाइस पर रहेंगे।', en: 'Without an account, your answers stay on this device only.' },
     fTitle: { mr: 'पासवर्ड बदला', hi: 'पासवर्ड रीसेट करें', en: 'Reset your password' },
     fSub: { mr: 'ज्या ईमेलने खाते बनवले तो भरा. नवीन पासवर्ड ठेवण्याची लिंक पाठवू.', hi: 'जिस ईमेल से खाता बनाया वह भरें। नया पासवर्ड रखने का लिंक भेजेंगे।', en: 'Type the email you signed up with. We\'ll send a link to set a new password.' },
     fSend: { mr: 'लिंक पाठवा', hi: 'लिंक भेजें', en: 'Send reset link' },
@@ -201,7 +201,7 @@
     dob: { mr: 'जन्मतारीख (वयाच्या अटींसाठी, ऐच्छिक)', hi: 'जन्मतिथि (आयु शर्तों के लिए, वैकल्पिक)', en: 'Date of birth (for age rules, optional)' },
     save: { mr: 'जतन करा व पर्याय पहा', hi: 'सहेजें और विकल्प देखें', en: 'Save and see my options' },
     savedCloud: { mr: 'तुमच्या खात्यात जतन केले.', hi: 'आपके खाते में सहेजा गया।', en: 'Saved to your account.' },
-    savedLocal: { mr: 'या फोनवर जतन केले. सर्व फोनवर हवे असल्यास लॉगिन करा.', hi: 'इस फ़ोन पर सहेजा गया। हर फ़ोन पर चाहिए तो लॉगिन करें।', en: 'Saved on this phone. Log in to keep it on every phone.' },
+    savedLocal: { mr: 'या डिव्हाइसवर जतन केले. फोन व लॅपटॉप दोन्हीवर हवे असल्यास लॉगिन करा.', hi: 'इस डिवाइस पर सहेजा गया। फ़ोन और लैपटॉप दोनों पर चाहिए तो लॉगिन करें।', en: 'Saved on this device. Log in to have it on your phone and laptop.' },
     fix: { mr: 'हे तपासा:', hi: 'इन्हें जांचें:', en: 'Please check:' },
     options: { mr: 'तुमचे पुढील पर्याय', hi: 'आपके अगले विकल्प', en: 'Your next options' },
     eligible: { mr: '✅ पात्र', hi: '✅ पात्र', en: '✅ Eligible' }, check: { mr: '🔎 तपासा', hi: '🔎 जांचें', en: '🔎 Check' }, not_eligible: { mr: '❌ सध्या पात्र नाही', hi: '❌ अभी पात्र नहीं', en: '❌ Not eligible now' },
