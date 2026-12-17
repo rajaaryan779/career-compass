@@ -304,7 +304,7 @@
   }
   // Per-state lists for Class 10 paths (polytechnic, ITI, junior college), loaded only for the student's state.
   const SCHOOL_FAC = { poly: 'Polytechnic', iti: 'ITI', jc: 'Junior College' };
-  const SCHOOL_TAG = { poly: 'AISHE', iti: 'NCVT MIS', jc: 'UDISE+' };
+  const SCHOOL_TAG = { poly: 'AISHE', iti: 'Skill India', jc: 'State list' };
   const school = {};
   function schoolList(st) {
     if (school[st] !== undefined) return school[st] && school[st].list;
